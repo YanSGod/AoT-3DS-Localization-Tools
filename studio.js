@@ -26,7 +26,7 @@ function labels(){
  $('confirm').textContent=t('Accept transcription','确认原图文字');
  $('target').textContent=t('Translation','译文');
  $('qa').textContent=t('Script QA','译稿检查');
- options('game',Object.entries(titles));
+ options('game',Object.entries(titles).filter(([g])=>!Object.keys(library).length||library[g]));
  options('filter',[['all',['Any status','所有状态']],['todo',['Untranslated','未填写']],['done',['Translated','已填写']],['ocr',['OCR suggestions','贴图识别候选']],['manual',['Needs transcription','贴图待录入']]]);
  loadGame();
 }

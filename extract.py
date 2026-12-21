@@ -49,7 +49,7 @@ def run(game, roots, out, pictures=False):
 
     for path in index['tables']:
         b = read(path)
-        if hashlib.sha256(b).hexdigest() != index['table_hashes'][path]:
+        if hashlib.sha256(b).hexdigest() not in (index['table_hashes'][path],index.get('base_hashes',{}).get(path)):
             raise ValueError('Wrong table revision: '+path)
         start = 0 if path == 'D/84' else u32(b, 16) & 0xffffff
         n = u32(b, start+4)+1

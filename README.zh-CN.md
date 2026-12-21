@@ -2,7 +2,7 @@
 
 ![3DS Localization Tools](cover.png)
 
-[English](README.md) · [下载离线工具包](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/latest)
+[English](README.md) · [稳定版编辑器](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/latest) · [工程测试版](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/tag/v0.3.0-beta.1)
 
 用 **Script Studio** 对照日文原文和原图翻译，再用 **Script QA** 检查译稿。生成一次原文库后，双击 **studio.html** 就可以选游戏。
 
@@ -11,6 +11,28 @@
 | 人类最后之翼 CHAIN | CHAIN | 系统文本、程序文字、贴图 |
 | 未来的坐标 | MNZ | 系统文本、片尾、程序文字、贴图 |
 | 死地逃生 | JFS | 剧情、特典、程序文字、追加内容、贴图 |
+
+## 游戏工程测试版
+
+[下载工程版](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/tag/v0.3.0-beta.1)。浏览器负责翻译和复核，桌面启动器负责解包、资源替换和构建。请使用文件副本。桌面版需要 Python 3.10 以上版本、Tk、NumPy 和 Pillow。
+
+```sh
+python -m pip install numpy Pillow
+python launcher.py
+```
+
+1. **建立工程**　选游戏。已有 RomFS 用「从目录提取」，可追加更新、DLC 和 ExeFS 目录。已有解密本体可选「解包」，再指定新工程的父目录。进入「翻译器」开始编辑。
+2. **批量导入**　支持 JSON、JSONL、CSV、TSV。推荐列名为 `game,id,src,dst`，也识别「作品、编号、原文、译文」。先核对作品与编号，附带原文时需一致。缺编号时仅匹配当前游戏中唯一的原文。同文多处、编号冲突、已有译文、控制符异常均不自动写入。预览后应用，撤销会保留之后手改的内容。
+3. **本机 AI**　在网页填写已安装的 Ollama 模型名，导出请求文件，在启动器点「本机 AI」选请求，完成后将结果导回网页复核。客户端只请求本机 `127.0.0.1:11434/api/chat`。也可以复制提示词到自己选择的翻译服务，再粘贴 JSON 结果。请自行确认可以外发的内容。
+4. **贴图与立绘**　按路径及槽位导出 PNG。按原尺寸编辑后导入同一槽位。只填贴图文字不会自动重绘图片。
+5. **视频**　三作共 90 个路径。网页可以分别导入、编辑和导出 SRT，字幕与主译稿单独保存。启动器可导出 AVI、导入成片，或为兼容的 400×240、布局 6 影片压制 SRT。检查流布局、解码帧数和有无音轨。有内嵌声音的字幕构建还会比较解码后的 PCM。视频重编码有损，帧数变化会终止导入。
+6. **构建**　「含译稿构建」读取导出的 JSON 和已暂存素材，「仅贴图与视频」跳过正文。每次生成独立的 `Build-…/<Title ID>/romfs` 覆盖目录。通过「解包」建的工程还可选「整包」，指定构建结果里的 romfs 目录和新文件名。CCI 输出只含主游戏分区，另装更新可能覆盖本体。
+
+镜像处理另需 3dstool，输出 CCI 另需 makerom，视频处理另需 MoflexTool 命令行版和带 libass 的 FFmpeg。把对应程序加入 PATH。工具包不附带这些程序。补汉字需本机宋体或通过 `AOT_FONT` 指定字体文件。使用同批输出的字库和数据。
+
+**写回范围**　前两作系统表、《未来的坐标》片尾、《死地逃生》剧情及其复用脚本、支持的贴图与视频。程序字段、特典表、DLC 和未归类短串暂时只供提取复核，构建用译稿请排除这些行。《死地逃生》最多有 2087 个候选借字槽。没有自动压行。
+
+三作分别做过文字、字形、贴图和字幕样本构建。《死地逃生》另测了已解密 APP 的解包、重新打包和 RomFS 回读。其他整包路径、实机播放及真实模型输出尚待验证。
 
 ## 生成本地原文库
 
@@ -22,7 +44,7 @@ python extract.py MNZ update/romfs base/romfs update/exefs base/exefs
 python extract.py JFS base/romfs base/exefs dlc/romfs
 ```
 
-CHAIN 读取 `_catfiles_lists/system.cf`。《未来的坐标》读取日版 1.2 更新的 `0/00` 和片尾表 `D/84`。《死地逃生》读取 `DATA.BIN`。程序文字使用已解包的 `code.bin` 和 `icon.bin`。追加剧情可按需列出各个含 `aoc_*.bin` 或 `ContentInfoArchive_JPN_ja.bin` 的目录。缺少的文件和不匹配的字段会列入作品目录下的 `skipped.json`。只验证了索引对应的文件版本。
+CHAIN 读取 `_catfiles_lists/system.cf`。《未来的坐标》读取日版本体或 1.2 更新的 `0/00` 和片尾表 `D/84`。《死地逃生》读取 `DATA.BIN`。程序文字使用已解包的 `code.bin` 和 `icon.bin`。追加剧情可按需列出各个含 `aoc_*.bin` 或 `ContentInfoArchive_JPN_ja.bin` 的目录。缺少的文件和不匹配的字段会列入作品目录下的 `skipped.json`。只验证了索引对应的文件版本。
 
 **贴图**　安装 `numpy` 和 `Pillow` 后，在提取命令末尾加 `--pictures`。贴图槽位包含图标、背景和不同按钮状态，部分日文只存在于像素中。
 
@@ -36,7 +58,7 @@ python ocr.py ch_PP-OCRv3_det_infer.onnx japan_PP-OCRv4_rec_mobile.onnx
 
 打开 **studio.html**，点击右上角「简体中文」。可以按游戏、分类、原文、译文和编号查找。《死地逃生》的事件标识和其他短串单独筛选。识别候选请对照原图确认或手动修订，未经确认的识别结果不进入导出原文。
 
-按 **Ctrl + Enter** 前进一条。刷新或关闭前请点「导出译稿」，保存所有作品已编辑的行。下次用「加载译稿」接续，按作品、编号和原文核对。当前工具产出 JSON 译稿，尚无写回游戏功能。
+按 **Ctrl + Enter** 前进一条。刷新或关闭前请点「导出译稿」，保存所有作品已编辑的行。下次用「加载译稿」接续，按作品、编号和原文核对。要写回支持的资源，请使用桌面测试版。
 
 生成的原文库和报告可能包含游戏内容，请留在本地。发行包只提供代码、定位索引和自编示例。
 

@@ -39,10 +39,23 @@ textarea:read-only{background:#161415bb;color:#fff3da;border-color:#675840}
 #status{color:#e2c394}
 @media(min-width:740px){#banner{max-width:1060px}body:has(#editor) #banner{width:100%;height:auto;max-width:1000px;aspect-ratio:1440/286;object-fit:cover;object-position:center bottom}}
 @media(max-width:740px){header{gap:6px}header b{font-size:20px}nav{gap:6px}#list{max-height:132px}section{padding:8px}select,button{font-size:14px}}
-</style>
+#batch{margin:12px 4vw;border-bottom:1px solid #6e5d40;padding-bottom:12px}summary{cursor:pointer;font-weight:bold;color:#e8ca8e}#batch .bar{margin:10px 0}#reply{min-height:68px;font-size:14px}#preview{max-height:42vh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}#preview p{border-top:1px solid #746646}#preview b{color:#f6cb83}</style>
 <header><b>Script Studio <small> / 3DS</small></b><a href="index.html" id="qa">Script QA</a><button id="lang">简体中文</button><button id="open"></button><input hidden type=file id="upload" accept=".json"><button id="save"></button></header><img id="banner" src="cover.png" alt="Attack on Titan · 3DS Localization Tools">
-<nav><select id="game" aria-label="Game"></select><select id="kind" aria-label="Category"></select><input type=search id="find"><select id="filter" aria-label="Status"></select></nav>
-<div id="message" role=status></div>
+<nav><select id="game" aria-label="Game"></select><select id="kind" aria-label="Category"></select><input type=search id="find"><select id="filter" aria-label="Status"></select></nav><details id="batch"><summary id="batchTitle">Batch & AI</summary>
+<div class="bar"><button id="importBatch"></button><input hidden id="datafile" multiple type="file" accept=".json,.jsonl,.tsv,.csv">
+<button id="undoBatch" disabled></button><button id="exportProblems" disabled></button></div>
+<p id="helpBatch"></p>
+<div class="bar"><label for="amount" id="amt"></label><input id="amount" type="number" min="1" max="100" value="20">
+<input id="language" value="简体中文" aria-label="Target language" maxlength="48">
+<button id="getBatch"></button><button id="getPrompt"></button></div>
+<div class="bar"><input id="model" placeholder="Local model · qwen3:8b" aria-label="Model"><button id="runAI"></button></div>
+<textarea id="reply" rows="3"></textarea><div class="bar"><button id="parse"></button><button id="applyBatch" disabled></button><output id="batchNote"></output></div>
+<div id="preview"></div><div class="bar"><button id="prevBatch" hidden>←</button><span id="pageBatch"></span><button id="nextBatch" hidden>→</button></div></details>
+<details id="media" style="margin:12px 4vw"><summary id="videoTitle"></summary>
+<p id="movieHelp"></p><div class="bar"><select id="movie" aria-label="Movie"></select><select id="track" aria-label="Track"></select>
+<input hidden type=file accept=".srt" id="srtFile"><button id="readSrt"></button><button id="newSrt"></button><button id="writeSrt"></button></div>
+<p id="videoInfo"></p><textarea id="srt" rows="10" spellcheck="false"></textarea></details>
+<div id="message"  role=status></div>
 <main><aside><div id="count"></div><div id="list"></div><div class="bar"><button id="prev">←</button><span id="page"></span><button id="next">→</button></div></aside>
 <section id="editor" hidden><p id="loc"></p><div id="frame" hidden><img alt="Japanese texture" id="img"></div>
 <label id="source" for="src"></label> <button id="confirm" hidden></button><textarea id="src" spellcheck="false"></textarea>
@@ -50,4 +63,4 @@ textarea:read-only{background:#161415bb;color:#fff3da;border-color:#675840}
 <div class="bar"><button id="back">↑</button><button id="forward">↓</button><span id="status"></span></div></section></main>
 <script>window.library={};window.ocr={}</script>
 <script src="CHAIN.js"></script><script src="MNZ.js"></script><script src="JFS.js"></script><script src="ocr.js"></script>
-<script src="studio.js"></script></html>
+<script src="check.js"></script><script src="match.js"></script><script src="studio.js"></script><script src="batch.js"></script><script>window.tracks={}</script><script src="tracks.js"></script><script src="media.js"></script></html>
