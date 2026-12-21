@@ -4,6 +4,19 @@
 
 [English](README.md) · [下载工具](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/latest)
 
+## Windows 桌面版
+
+[下载单文件 EXE](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/download/v1.1.0/AoT-Localization-Studio.exe) · [免安装目录版](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/download/v1.1.0/AoT-Studio-Windows.zip)
+
+无需安装 Python。首次打开可用示例工程试译。要翻译游戏，选择对应日版作品并点「从 RomFS 目录提取」。输入译文后自动保存到工程内的 studio-draft.json，按 Ctrl + Enter 切换到下一条。镜像解包或视频处理所需程序可在「索引与设置」中配置。
+
+![文本翻译](screens/editor.png)
+
+[人类最后之翼 CHAIN](screens/chain.png) · [未来的坐标](screens/coordinates.png) · [死地逃生](screens/escape.png)
+
+## 源码版与网页工具
+
+
 用 **Script Studio** 对照日文原文和原图翻译，再用 **Script QA** 检查译稿。生成一次原文库后，双击 **studio.html** 就可以选游戏。
 
 | 日版游戏 | 代号 | 可提取内容 |

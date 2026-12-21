@@ -4,6 +4,19 @@
 
 [简体中文](README.zh-CN.md) · [Download](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/latest)
 
+## Windows desktop
+
+[Download EXE](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/download/v1.1.0/AoT-Localization-Studio.exe) · [Portable ZIP](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/download/v1.1.0/AoT-Studio-Windows.zip)
+
+The Windows desktop interface is in Simplified Chinese. Try the built-in sample or select your Japanese game and extract a RomFS folder. Changes autosave to studio-draft.json in the project. Ctrl + Enter advances to the next row. Configure external tools for image unpacking and movies in Settings. No Python installation is required for the Windows download.
+
+![Translation workspace](screens/editor.png)
+
+[CHAIN](screens/chain.png) · [Future Coordinates](screens/coordinates.png) · [Escape from Certain Death](screens/escape.png)
+
+## Source and web tools
+
+
 Extract Japanese scripts, translate alongside the original text and images, and review drafts offline. **Script Studio** opens your local library. **Script QA** checks a draft in the browser or from a terminal.
 
 | Japanese game | ID | Content |
