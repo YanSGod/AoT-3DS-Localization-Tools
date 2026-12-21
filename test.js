@@ -1,0 +1,18 @@
+'use strict';
+const assert = require('node:assert/strict');
+const check = require('./check.js');
+const flags = (src,dst,font) => check([{src,dst}],font)[0]?.issues || [];
+assert.deepEqual(flags('A',''),['blank']);
+assert.deepEqual(flags('%s %s','%s'),['tokens']);
+assert.deepEqual(flags('%s %d','%d %s'),['tokens']);
+assert.deepEqual(flags('{x}%2$s','%2$s{x}'),[]);
+assert.deepEqual(flags('%03d','%04d'),['tokens']);
+assert.deepEqual(flags('<b>\\c[2]</b>','<b>\\c[1]</b>'),['tokens']);
+assert.deepEqual(flags('a\n','\na'),['lines']);
+assert.deepEqual(flags('a\r\n','a\n'),[]);
+assert.deepEqual(flags('a','あ'),['kana']);
+assert.deepEqual(flags('%d','%d',''),[]);
+assert.equal(check({strings:[{src:'a',dst:'菈菈𠮷文'}]},'文')[0].missing,'菈𠮷');
+assert.throws(()=>check([{src:1}]));
+assert.throws(()=>check({}));
+console.log('13 checks passed');
