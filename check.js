@@ -5,7 +5,7 @@ function check(input, repertoire = null) {
   const rows = Array.isArray(input) ? input : input?.strings;
   if (!Array.isArray(rows)) throw Error('Expected an array or {strings: [...]}');
   const supported = repertoire === null ? null : new Set(repertoire);
-  const token = /\x1b[ｲｳ]|%%|%(?:\d+\$)?[-+ #0-9.]*[sdifuxX]|\{[\w.]+\}|<\/?[\w]+[^>]*>|\\[A-Za-z]+\[\d+\]/g;
+  const token = /\x1b[ｲｳ]|%%|%(?:\d+\$)?[-+ #0-9.]*(?:ls|[sdifuxX])|\{[\w.]+\}|<\/?[\w]+[^>]*>|\\[A-Za-z]+\[\d+\]/g;
   function codes(text) {
     const all = text.match(token) || [];
     // Only named and explicitly numbered placeholders can move freely.

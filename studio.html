@@ -58,7 +58,7 @@ textarea:read-only{background:#161415bb;color:#fff3da;border-color:#675840}
 <div id="message"  role=status></div>
 <main><aside><div id="count"></div><div id="list"></div><div class="bar"><button id="prev">←</button><span id="page"></span><button id="next">→</button></div></aside>
 <section id="editor" hidden><p id="loc"></p><div id="frame" hidden><img alt="Japanese texture" id="img"></div>
-<label id="source" for="src"></label> <button id="confirm" hidden></button><textarea id="src" spellcheck="false"></textarea>
+<label id="source" for="src"></label> <button id="codeHelp" title="Special characters / 特殊字符说明">?</button><dialog id="codeDialog" style="max-width:520px;max-height:70vh;background:#f3efe6;color:#272422"><form method="dialog"><button style="float:right">×</button></form><div id="explain"></div></dialog><button id="confirm" hidden></button><textarea id="src" spellcheck="false"></textarea>
 <label id="target" for="dst"></label><textarea id="dst" spellcheck="false"></textarea>
 <div class="bar"><button id="back">↑</button><button id="forward">↓</button><span id="status"></span></div></section></main>
 <script>window.library={};window.ocr={}</script>

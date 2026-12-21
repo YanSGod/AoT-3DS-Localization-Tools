@@ -132,7 +132,7 @@ def build(game, roots, output, draft=None, assets=None):
         key=row['id'];src=row['src'];dst=row['dst']
         require(key not in seen and '\0' not in dst,'Duplicate or invalid text')
         seen.add(key)
-        pattern=r'\x1b.|%(?:\d+\$)?[-+ #0-9.]*[sdifuxX%]|\{[\w.]+\}|</?[\w]+[^>]*>|\\[A-Za-z]+\[\d+\]'
+        from symbols import PATTERN as pattern
         require(re.findall(pattern,src)==re.findall(pattern,dst),'Control code mismatch '+key)
         if '@' in key:continue
         if '_' in key and key.split('_')[0] in scripts:

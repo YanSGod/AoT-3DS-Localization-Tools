@@ -9,12 +9,13 @@ def tool(name):
     p=shutil.which(name)
     if p:return p
     if name=='ffmpeg':
-        import imageio_ffmpeg
+        try:import imageio_ffmpeg
+        except ImportError:raise FileNotFoundError('Configure FFmpeg in Settings / 请在设置中添加 FFmpeg')
         return imageio_ffmpeg.get_ffmpeg_exe()
     raise FileNotFoundError('Add '+name+' to PATH')
 
 def call(*args,cwd=None):
-    result=subprocess.run(list(map(str,args)),cwd=cwd,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+    result=subprocess.run(list(map(str,args)),cwd=cwd,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
     if result.returncode:raise ValueError(result.stdout[-1200:].decode(errors='replace') or str(args[0]))
     return result.stdout
 
@@ -29,6 +30,10 @@ def initialize(folder,game,roots,direct=False):
     for file in ['studio.html','studio.js','rules.js','media.js','check.js','batch.js','match.js','cover.png','site-menus.png','index.html']:
         shutil.copyfile(HERE/file,folder/file)
     run(game,roots,folder,True,direct)
+    from source_view import sidecars
+    tracks=sidecars(game,catalog.active()['movies'][game],roots)
+    if tracks and not (folder/'tracks.js').exists():
+        (folder/'tracks.js').write_text('window.tracks='+json.dumps(tracks,ensure_ascii=True)+';',encoding='ascii')
     (folder/'project.json').write_text(json.dumps(dict(game=game,index=catalog.current(),roots=[str(r.resolve()) for r in roots])),encoding='utf8')
 
 def unpack(source,folder,game,direct=False):

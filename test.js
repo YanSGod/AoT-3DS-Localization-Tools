@@ -17,4 +17,6 @@ assert.throws(()=>check([{src:1}]));
 assert.throws(()=>check({}));
 assert.deepEqual(flags('\x1bｲ原文\x1bｳ','\x1bｲ译文\x1bｳ'),[]);
 assert.deepEqual(flags('\x1bｲ原文\x1bｳ','译文'),['tokens']);
-console.log('15 checks passed');
+assert.deepEqual(flags('%ls','%s'),['tokens']);
+assert.deepEqual(flags('%ls','%ls'),[]);
+console.log('17 checks passed');

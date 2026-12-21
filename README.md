@@ -6,13 +6,30 @@
 
 ## Windows desktop
 
-[Download EXE](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/download/v1.1.0/AoT-Localization-Studio.exe) · [Portable ZIP](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/download/v1.1.0/AoT-Studio-Windows.zip)
+[Download EXE](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/download/v1.2.0/AoT-Studio-v1.2.0.exe) · [Portable ZIP](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/download/v1.2.0/AoT-Studio-Portable-v1.2.0.zip)
 
-The Windows desktop interface is in Simplified Chinese. Try the built-in sample or select your Japanese game and extract a RomFS folder. Changes autosave to studio-draft.json in the project. Ctrl + Enter advances to the next row. Configure external tools for image unpacking and movies in Settings. No Python installation is required for the Windows download.
+English is the default. Select the language at the top right or press Ctrl + L to switch to Simplified Chinese. Try the built-in sample or select your Japanese game and extract a RomFS folder. Changes autosave to studio-draft.json in the project. Ctrl + Enter advances to the next row. Configure external tools for image unpacking and movies in Settings. No Python installation is required for the Windows download.
 
 ![Translation workspace](screens/editor.png)
 
 [CHAIN](screens/chain.png) · [Future Coordinates](screens/coordinates.png) · [Escape from Certain Death](screens/escape.png)
+
+### Follow a line to its source
+
+- Select **?** beside the source to inspect and insert the current placeholders, including %ls, %02d and color controls.
+- **Locate source** highlights the original bytes. Nested scripts show member-relative offsets and shared locations. **Open PNG** opens the original texture.
+- Double-click a movie to find matching SRT sidecars or link your own. Double-click a timed cue to create a local MP4 preview at that timestamp. Requires Moflex and FFmpeg.
+- Direct scanning does not need an index download. It does not locate every fixed field or transcribe speech or burned-in text.
+
+### Optional AI media preview
+
+**Textures** · Select **AI edit** to request a localized image. Check the original and candidate before staging. The high-resolution master stays in the project.
+
+**Movies** · Open **Tracks & AI**. Transcribe the full audio even when subtitles exist. Choose embedded audio or an external recording and select mix, left or right. Compare your reference with the latest transcript. A review draft preserves simultaneous lines. Review duplicates, timing and line width before burning. External audio is for review only. Burned-in rolling text is not removed or read automatically.
+
+![Sample timeline](screens/tracks.png)
+
+Review the destination before sending anything. Use only material you can share. Requires compatible media APIs. Speech must support timed SRT output and compressed audio up to 24 MB. Tests used simulated responses. For desktop development run desktop.py with tkinterdnd2 installed.
 
 ## Source and web tools
 
@@ -77,7 +94,7 @@ Use **Ctrl + Enter** to advance. **Export draft** saves edited rows across games
 
 Direct scans cache file locations locally. Drop an .aotindex on Start.cmd or use Import to activate locations or open an included text library. Extract a new project for updated locations. Reopening an existing project restores its cached version. Export locations alone for sharing. Keep exports containing source text private. No index is bundled. Use --scan to force discovery on the command line.
 
-28 automated checks include simulated provider responses. Live services and hardware remain untested.
+37 automated checks include simulated provider responses. Live services and hardware remain untested.
 
 ## Script QA
 

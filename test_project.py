@@ -64,4 +64,59 @@ class Tests(unittest.TestCase):
                 self.assertEqual(json.loads(out.read_bytes())[0]['dst'],'A')
             self.assertEqual(conn.call_count,10)
             with self.assertRaises(ValueError):ai.endpoint('OpenAI compatible','http://example.org')
+    def test_special_characters(self):
+        import symbols,re
+        text='%ls %+d %02d %s \x1bｲabc\x1bｳ\n'
+        self.assertEqual(symbols.symbols(text),['%ls','%+d','%02d','%s','\x1bｲ','\x1bｳ','\n'])
+        self.assertIn('07',symbols.describe('%02d')[0])
+        self.assertNotEqual(re.findall(symbols.PATTERN,'%ls'),re.findall(symbols.PATTERN,'%s'))
+    def test_subtitle_link(self):
+        import source_view as sv
+        with tempfile.TemporaryDirectory() as td:
+            t=Path(td)
+            (t/'a.srt').write_text('1\n00:00:03,250 --> 00:00:04,000\nA','utf8')
+            result=sv.sidecars('CHAIN',['a.moflex','ab.moflex'],[t,t])
+            self.assertEqual(list(result),['CHAIN/a.moflex'])
+            self.assertEqual(sv.seconds(result['CHAIN/a.moflex'][0]['cues'][0][0]),3.25)
+    def test_excerpt(self):
+        import source_view as sv
+        with tempfile.TemporaryDirectory() as td:
+            t=Path(td)
+            (t/'test').write_bytes(b'1234A\0')
+            row=dict(id='test:16',src='A',offset=4,kind='system')
+            self.assertEqual(sv.excerpt([t],row,'test',{'fixed':[]})[3],4)
+            row['src']='B'
+            with self.assertRaises(ValueError):sv.excerpt([t],row,'test',{'fixed':[]})
+    def test_overlapping_voice(self):
+        import media_ai as m
+        text=[('00:00:01,000 --> 00:00:08,000','rolling credits')]
+        voice=[('00:00:02,000 --> 00:00:04,000','narration'),('00:00:08,000 --> 00:00:09,000','extra')]
+        rows=m.compare(text,voice)
+        self.assertEqual(len(rows),3)
+        self.assertEqual(rows[1][-1],['rolling credits'])
+        self.assertEqual(rows[2][-1],[])
+        draft=m.combine(text,voice)
+        self.assertEqual(draft[1],['00:00:02,000 --> 00:00:04,000','rolling credits\nnarration'])
+        self.assertEqual(draft[-1][1],'extra')
+    @patch('media_ai.post')
+    def test_image_result(self,post):
+        import media_ai as m,base64
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as td:
+            src=Path(td)/'source.png'
+            Image.new('RGBA',(32,16)).save(src)
+            post.return_value=json.dumps(dict(output=[dict(type='image_generation_call',result=base64.b64encode(src.read_bytes()).decode())]))
+            file=m.edit_texture(src,Path(td)/'test.png','OpenAI','','mock','model','','en','','')
+            with Image.open(file) as im:self.assertEqual(im.size,(32,16))
+            self.assertTrue(file.with_suffix('.master.png').exists())
+    @patch('ai.translate')
+    def test_subtitle_result(self,translate):
+        import media_ai as m
+        def mock(data,out,*args):
+            out.write_text(json.dumps([dict(r,dst='translation') for r in data['rows']]))
+        translate.side_effect=mock
+        with tempfile.TemporaryDirectory() as td:
+            stamp='00:00:01,200 --> 00:00:02,400'
+            f=m.subtitles([(stamp,'source')],Path(td)/'new.srt','OpenAI','','mock','test','en','')
+            self.assertEqual(m.source_view.read_srt(f),[[stamp,'translation']])
 if __name__=='__main__':unittest.main()

@@ -6,13 +6,30 @@
 
 ## Windows 桌面版
 
-[下载单文件 EXE](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/download/v1.1.0/AoT-Localization-Studio.exe) · [免安装目录版](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/download/v1.1.0/AoT-Studio-Windows.zip)
+[下载单文件 EXE](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/download/v1.2.0/AoT-Studio-v1.2.0.exe) · [免安装目录版](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/download/v1.2.0/AoT-Studio-Portable-v1.2.0.zip)
 
-无需安装 Python。首次打开可用示例工程试译。要翻译游戏，选择对应日版作品并点「从 RomFS 目录提取」。输入译文后自动保存到工程内的 studio-draft.json，按 Ctrl + Enter 切换到下一条。镜像解包或视频处理所需程序可在「索引与设置」中配置。
+首次运行默认英文。点击首页右上角的语言选项或按 Ctrl + L 切换到简体中文，程序会记住选择。无需安装 Python。首次打开可用示例工程试译。要翻译游戏，选择对应日版作品并点「从 RomFS 目录提取」。输入译文后自动保存到工程内的 studio-draft.json，按 Ctrl + Enter 切换到下一条。镜像解包或视频处理所需程序可在「索引与设置」中配置。
 
-![文本翻译](screens/editor.png)
+![文本翻译](screens/editor-zh.png)
 
 [人类最后之翼 CHAIN](screens/chain.png) · [未来的坐标](screens/coordinates.png) · [死地逃生](screens/escape.png)
+
+### 对照来源
+
+- 在原文旁点「？」查看当前格式符并插入译文。保留 %ls、%02d 等格式以及不可见的颜色控制符。
+- 「原文定位」以只读方式跳到原始字节。嵌套脚本显示成员内偏移，复用位置可切换。贴图可直接打开原始 PNG。
+- 双击视频选择字幕。自动匹配同目录同名 SRT，也可手动关联。双击带时间码的字幕，生成本地 MP4 预览并定位。需要 Moflex 与 FFmpeg。没有时间码的文字不会自动推测位置。
+- 直接扫描不要求下载索引。它不包含零散字段的完整定位，也不自动转录语音或烧录在画面中的文字。
+
+### 图片与视频 AI 预览
+
+**贴图**　选中贴图后点「AI 重绘」。有核准译文时优先使用它。对照原图检查排字、透明边缘与尺寸后再暂存。候选和高清母版保留在工程 AI 目录。
+
+**视频**　打开「字幕与 AI」。已有滚动字幕时也可以单独听写全片。支持内嵌音轨、外置音频以及左右声道。选择原字幕并点「双轨对照」，可核对最新听写并生成独立复核稿。重叠行会同时保留，请人工去重、检查行宽和时序后再压制。外置原声只供预览和听写，压制不改变游戏原来的声音组织。视频画面里的滚动文字不会自动擦除或提取。
+
+![双轨示例](screens/tracks.png)
+
+联网功能需要兼容接口，发送前会列出目标和内容。请只发送有权分享的素材。音频模型须返回 SRT，压缩音频上限 24 MB。媒体 API 测试使用模拟响应，未验证真实服务。桌面源码入口为 desktop.py，另需 tkinterdnd2。
 
 ## 源码版与网页工具
 
@@ -77,7 +94,7 @@ python ocr.py ch_PP-OCRv3_det_infer.onnx japan_PP-OCRv4_rec_mobile.onnx
 
 直接扫描会在本地缓存定位结果。把 .aotindex 拖到 Start.cmd 或点「导入索引」，可选择启用补充定位数据或打开随附原文。另建工程可使用新版索引，打开旧工程可恢复缓存版本。导出默认用途是分享位置，选择附带原文后请仅在本地保留。发行包不附索引。命令行可加 --scan 强制扫描。
 
-28 项自动检查包含模拟接口响应。尚未验证真实服务与实机。
+37 项自动检查包含模拟接口响应。尚未验证真实服务与实机。
 
 ## 译稿检查
 
