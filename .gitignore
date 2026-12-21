@@ -1,0 +1,13 @@
+/*.js.map
+/CHAIN.js
+/JFS.js
+/MNZ.js
+/ocr.js
+/CHAIN/
+/MNZ/
+/JFS/
+__pycache__/
+*.onnx
+*.zip
+*draft*.json
+report.json

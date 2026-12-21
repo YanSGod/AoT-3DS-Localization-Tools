@@ -5,7 +5,7 @@ function check(input, repertoire = null) {
   const rows = Array.isArray(input) ? input : input?.strings;
   if (!Array.isArray(rows)) throw Error('Expected an array or {strings: [...]}');
   const supported = repertoire === null ? null : new Set(repertoire);
-  const token = /%%|%(?:\d+\$)?[-+ #0-9.]*[sdifuxX]|\{[\w.]+\}|<\/?[\w]+[^>]*>|\\[A-Za-z]+\[\d+\]/g;
+  const token = /\x1b[ｲｳ]|%%|%(?:\d+\$)?[-+ #0-9.]*[sdifuxX]|\{[\w.]+\}|<\/?[\w]+[^>]*>|\\[A-Za-z]+\[\d+\]/g;
   function codes(text) {
     const all = text.match(token) || [];
     // Only named and explicitly numbered placeholders can move freely.
@@ -22,7 +22,7 @@ function check(input, repertoire = null) {
     if (src.trim() && !dst.trim()) issues.push('blank');
     else {
       if (codes(src) !== codes(dst)) issues.push('tokens');
-      if (/[ぁ-ゖァ-ヺｦ-ﾝ]/u.test(dst)) issues.push('kana');
+      if (/[ぁ-ゖァ-ヺｦ-ﾝ]/u.test(dst.replace(/\x1b[ｲｳ]/g, ''))) issues.push('kana');
       const lines = s => s.replace(/\r\n?/g, '\n');
       if (lines(src).split('\n').length !== lines(dst).split('\n').length ||
           lines(src).endsWith('\n') !== lines(dst).endsWith('\n')) issues.push('lines');

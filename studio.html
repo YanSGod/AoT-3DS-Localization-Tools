@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Script Studio · AoT 3DS</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6f1;color:#182c30;font:15px/1.55 system-ui,sans-serif}
+header,nav,.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{background:#142e32;color:#fff;padding:16px 4vw}header b{font: bold 24px Georgia;letter-spacing:.03em;margin-right:auto}header a{color:#f6dfaf}
+nav{padding:18px 4vw;background:white;border-bottom:1px solid #ddd}
+button,input,select,textarea{font:inherit;border:1px solid #bcc8c4;padding:8px;background:white;color:#142e32;border-radius:4px;max-width:100%}
+button{cursor:pointer}button:hover{background:#dcece6}button:disabled{opacity:.45}#save{background:#ac4029;color:white;border:0}
+main{display:grid;grid-template-columns:minmax(260px,32%) 1fr;gap:32px;margin:24px 4vw}
+aside{min-width:0}#list{max-height:65vh;overflow:auto}#list button{display:block;width:100%;border:none;border-radius:0;border-bottom:1px solid #ddd;text-align:left;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;padding:12px}
+#list .active{background:#18454a;color:white}section{min-width:0}#loc{overflow-wrap:anywhere;font:13px monospace;color:#875137}
+textarea{display:block;width:100%;margin:8px 0 16px;min-height:140px;font-size:18px;line-height:1.6;padding:14px}textarea:read-only{background:#eeeae0}
+#frame{background:#30353b;text-align:center;padding:12px;margin-bottom:14px}img{max-width:100%;max-height:320px;image-rendering:pixelated}
+#message{color:#9d3821;margin:10px 4vw}label{font-weight:600}#count{margin:0 0 12px}#find{flex:1;min-width:150px}
+@media(max-width:740px){main{grid-template-columns:1fr;gap:14px}#list{max-height:150px}textarea{min-height:90px}}
+</style>
+<header><b>Script Studio <small> / 3DS</small></b><a href="index.html" id="qa">Script QA</a><button id="lang">简体中文</button><button id="open"></button><input hidden type=file id="upload" accept=".json"><button id="save"></button></header>
+<nav><select id="game" aria-label="Game"></select><select id="kind" aria-label="Category"></select><input type=search id="find"><select id="filter" aria-label="Status"></select></nav>
+<div id="message" role=status></div>
+<main><aside><div id="count"></div><div id="list"></div><div class="bar"><button id="prev">←</button><span id="page"></span><button id="next">→</button></div></aside>
+<section id="editor" hidden><p id="loc"></p><div id="frame" hidden><img alt="Japanese texture" id="img"></div>
+<label id="source" for="src"></label> <button id="confirm" hidden></button><textarea id="src" spellcheck="false"></textarea>
+<label id="target" for="dst"></label><textarea id="dst" spellcheck="false"></textarea>
+<div class="bar"><button id="back">↑</button><button id="forward">↓</button><span id="status"></span></div></section></main>
+<script>window.library={};window.ocr={}</script>
+<script src="CHAIN.js"></script><script src="MNZ.js"></script><script src="JFS.js"></script><script src="ocr.js"></script>
+<script src="studio.js"></script></html>

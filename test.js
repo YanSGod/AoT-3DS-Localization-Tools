@@ -15,4 +15,6 @@ assert.deepEqual(flags('%d','%d',''),[]);
 assert.equal(check({strings:[{src:'a',dst:'菈菈𠮷文'}]},'文')[0].missing,'菈𠮷');
 assert.throws(()=>check([{src:1}]));
 assert.throws(()=>check({}));
-console.log('13 checks passed');
+assert.deepEqual(flags('\x1bｲ原文\x1bｳ','\x1bｲ译文\x1bｳ'),[]);
+assert.deepEqual(flags('\x1bｲ原文\x1bｳ','译文'),['tokens']);
+console.log('15 checks passed');
