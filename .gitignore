@@ -16,3 +16,7 @@ report.json
 /project.json
 /edits/
 /Build-*/
+
+/indexes/
+*.aotindex
+/movie-index.js

@@ -1,7 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const titles={CHAIN:['Humanity in Chains','人类最后之翼 CHAIN'],MNZ:['Future Coordinates','未来的坐标'],JFS:['Escape from Certain Death','死地逃生']};
-const groups={all:['Main entries','主要内容'],fragments:['Other script fragments','其他脚本短串'],events:['Event identifiers','事件标识'],story:['Story','剧情'],system:['System & dialogue','系统与对话'],album:['Extras','特典与选项'],dlc:['DLC','追加内容'],program:['Program','程序'],credits:['Credits','片尾'],texture:['Textures','贴图']};
+const groups={extra:['Extra text','补充文字'],all:['Main entries','主要内容'],fragments:['Other script fragments','其他脚本短串'],events:['Event identifiers','事件标识'],story:['Story','剧情'],system:['System & dialogue','系统与对话'],album:['Extras','特典与选项'],dlc:['DLC','追加内容'],program:['Program','程序'],credits:['Credits','片尾'],texture:['Textures','贴图']};
 let zh=false, game='', rows=[], view=[], pos=0, dirty=false;
 const edits=new Map(), t=(a,b)=>zh?b:a;
 const key=r=>game+'/'+r.id;

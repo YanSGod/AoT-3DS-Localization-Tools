@@ -48,7 +48,7 @@ textarea:read-only{background:#161415bb;color:#fff3da;border-color:#675840}
 <div class="bar"><label for="amount" id="amt"></label><input id="amount" type="number" min="1" max="100" value="20">
 <input id="language" value="简体中文" aria-label="Target language" maxlength="48">
 <button id="getBatch"></button><button id="getPrompt"></button></div>
-<div class="bar"><input id="model" placeholder="Local model · qwen3:8b" aria-label="Model"><button id="runAI"></button></div>
+<div class="bar"><input id="model" placeholder="Model / 模型" aria-label="Model"><button id="runAI"></button></div>
 <textarea id="reply" rows="3"></textarea><div class="bar"><button id="parse"></button><button id="applyBatch" disabled></button><output id="batchNote"></output></div>
 <div id="preview"></div><div class="bar"><button id="prevBatch" hidden>←</button><span id="pageBatch"></span><button id="nextBatch" hidden>→</button></div></details>
 <details id="media" style="margin:12px 4vw"><summary id="videoTitle"></summary>
@@ -63,4 +63,4 @@ textarea:read-only{background:#161415bb;color:#fff3da;border-color:#675840}
 <div class="bar"><button id="back">↑</button><button id="forward">↓</button><span id="status"></span></div></section></main>
 <script>window.library={};window.ocr={}</script>
 <script src="CHAIN.js"></script><script src="MNZ.js"></script><script src="JFS.js"></script><script src="ocr.js"></script>
-<script src="check.js"></script><script src="match.js"></script><script src="studio.js"></script><script src="batch.js"></script><script>window.tracks={}</script><script src="tracks.js"></script><script src="media.js"></script></html>
+<script src="check.js"></script><script src="match.js"></script><script src="studio.js"></script><script src="batch.js"></script><script>window.tracks={};window.movieMap={CHAIN:{},MNZ:{},JFS:{}}</script><script src="movie-index.js"></script><script src="tracks.js"></script><script src="media.js"></script><script src="rules.js"></script></html>

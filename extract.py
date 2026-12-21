@@ -1,3 +1,4 @@
+import catalog
 """Read original files from unpacked Japanese game directories. No writes to input."""
 from pathlib import Path
 from functools import lru_cache
@@ -19,8 +20,11 @@ def part(b, i):
         raise ValueError('Incomplete archive member')
     return raw
 
-def run(game, roots, out, pictures=False):
-    index = json.loads((HERE/(game+'.json')).read_bytes())
+def run(game, roots, out, pictures=False,direct=False):
+    catalog.prepare(game,roots,direct)
+    out.mkdir(parents=True,exist_ok=True)
+    catalog.movie_js(out)
+    index = catalog.active()['games'][game]
     rows, skipped, seen = [], set(), set()
     dest = out/game
     dest.mkdir(parents=True, exist_ok=True)
@@ -139,5 +143,6 @@ if __name__ == '__main__':
     p.add_argument('game', choices=['CHAIN','MNZ','JFS'])
     p.add_argument('roots', nargs='+', type=Path)
     p.add_argument('--pictures', action='store_true')
+    p.add_argument('--scan',action='store_true')
     args = p.parse_args()
-    run(args.game, args.roots, HERE, args.pictures)
+    run(args.game, args.roots, HERE, args.pictures, args.scan)

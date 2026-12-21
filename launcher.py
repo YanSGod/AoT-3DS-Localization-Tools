@@ -1,3 +1,4 @@
+import catalog
 """Offline launcher. All generated files go to a user-selected project."""
 from project_tools import *
 import tkinter as tk
@@ -23,8 +24,15 @@ def main():
     movies=ttk.Combobox(panel,state='readonly')
     movies.grid(row=6,column=0,columnspan=3,sticky='ew',pady=8)
     def refresh(*args):
-        movies['values']=list(json.loads((HERE/'movies.json').read_bytes())[game.get()])
-        movies.current(0)
+        try:doc=catalog.active()
+        except ValueError:
+            movies['values']=[];movies.set('')
+            status.set('Invalid index / 索引损坏，请重新导入')
+            return
+        status.set('Index / 索引  '+doc['version']+'   '+catalog.current()[:10])
+        movies['values']=list(catalog.active()['movies'][game.get()])
+        if movies['values']:movies.current(0)
+        else:movies.set('')
     refresh()
     game.trace_add('write',refresh)
     def choose(raw):
@@ -35,6 +43,7 @@ def main():
         require(read_project(path)[0]==game.get(),'Select the project game')
         return path
     def opened(folder):
+        catalog.restore(folder)
         game.set(read_project(folder)[0]);project.set(str(folder))
         status.set('Ready / 已打开  '+str(folder))
     def newdir():
@@ -56,24 +65,26 @@ def main():
             except Exception as e:win.after(0,finish,None,str(e))
         threading.Thread(target=worker).start()
     def create(image):
+        direct=catalog.active()['version']=='auto' or messagebox.askyesno('Scan','Scan directly without using the installed index? / 忽略已安装的索引，直接扫描？')
         g=game.get()
         if image:
             src=choose(fd.askopenfilename(title='Decrypted .app / .cxi / .3ds / .cci'))
             dst=newdir()
-            task(lambda:unpack(src,dst,g) or dst,opened)
+            task(lambda:unpack(src,dst,g,direct) or dst,opened)
         else:
             base=choose(fd.askdirectory(title='Base RomFS / 本体 RomFS'))
             roots=[base]
             while messagebox.askyesno('Extra folder','Add an update, ExeFS or DLC folder? Last takes priority.\n添加更新、ExeFS 或 DLC 目录？后添加的优先。'):
                 roots.insert(0,choose(fd.askdirectory()))
             dst=newdir()
-            task(lambda:initialize(dst,g,roots) or dst,opened)
+            task(lambda:initialize(dst,g,roots,direct) or dst,opened)
     def launch():
         p=root()
         if not (p/'studio.html').exists():p=p.parent
         webbrowser.open((p/'studio.html').as_uri())
     def build_mod(text):
         p=root();g,roots=read_project(p)
+        require(json.loads((p/'project.json').read_bytes()).get('index',catalog.current())==catalog.current(),'Restore the project index or extract a new project / 请恢复原索引或另建工程')
         draft=choose(fd.askopenfilename(title='Script Studio draft JSON')) if text else None
         out=p/('Build-'+time.strftime('%Y%m%d-%H%M%S'))
         task(lambda:build(g,roots,out,draft,p/'edits'))
@@ -90,7 +101,56 @@ def main():
     def local():
         req=choose(fd.askopenfilename(title='*-ai.json'))
         out=choose(fd.asksaveasfilename(defaultextension='.json'))
-        task(lambda:local_ai(req,out) or out)
+        import ai
+        data=json.loads(req.read_text('utf-8-sig'))
+        dlg=tk.Toplevel(win)
+        dlg.title('AI translation / AI 翻译')
+        provider=ttk.Combobox(dlg,values=list(ai.providers),state='readonly')
+        provider.current(0)
+        provider.pack(fill='x')
+        def field(label,value='',mask=''):
+            ttk.Label(dlg,text=label).pack(anchor='w')
+            entry=ttk.Entry(dlg,width=60,show=mask)
+            entry.insert(0,value)
+            entry.pack(fill='x')
+            return entry
+        model=field('Model / 模型',data.get('model',''))
+        token=field('API key / 密钥','','*')
+        base=field('Custom base URL / 仅兼容接口填写，如 https://example.org/v1')
+        review=tk.BooleanVar()
+        ttk.Checkbutton(dlg,text='Second review pass / 再复核一次（额外请求）',variable=review).pack()
+        def send():
+            name=provider.get()
+            url,env=ai.endpoint(name,base.get())
+            args=(data,out,name,model.get(),token.get(),base.get(),review.get())
+            if messagebox.askyesno('AI',f"Send {len(data['rows'])} rows, context and rules to {url.geturl()}?\n将发送原文、上下文和规则。确认继续？",parent=dlg):
+                dlg.destroy()
+                task(lambda:ai.translate(*args) or out)
+        ttk.Button(dlg,text='Continue / 继续',command=lambda:guard(send)).pack()
+    def import_index(file=None):
+        file=file or choose(fd.askopenfilename(filetypes=[('Index','*.aotindex')]))
+        doc=catalog.load(file)
+        if doc.get('texts') and messagebox.askyesno('Index','Open included text in a new folder? / 在新目录打开随附的原文？'):
+            out=newdir()
+            page=catalog.open_texts(file,out)
+            webbrowser.open(page.as_uri())
+            status.set(str(out))
+            return
+        if not messagebox.askyesno('Index',doc['version']+'\nActivate index? Re-extract old projects separately.\n启用此索引？已有工程不会被覆盖，更新原文请另建工程。'):return
+        catalog.install(file)
+        refresh()
+    def export_index():
+        folder=None
+        if messagebox.askyesno('Local copy','Include extracted source text for private use?\n附带日文原文？仅供本地使用，选否只导出索引。'):
+            folder=root()
+            info=json.loads((folder/'project.json').read_bytes())
+            require(info.get('index',catalog.current())==catalog.current(),'Reopen with the matching index')
+            if not (folder/'studio.html').exists():folder=folder.parent
+        path=choose(fd.asksaveasfilename(defaultextension='.aotindex'))
+        catalog.export(path,folder);status.set(str(path))
+    def previous():
+        path=choose(fd.askopenfilename(initialdir=catalog.STORE,filetypes=[('Index','*.aotindex')]))
+        import_index(path)
     def pictures():
         p=root();g=game.get()
         home=p if (p/(g+'.js')).exists() else p.parent
@@ -129,8 +189,8 @@ def main():
         except InterruptedError:pass
         except Exception as ex:messagebox.showerror('Error',str(ex))
     buttons=[]
-    for row,items in [(2,[('Unpack / 解包',lambda:create(True)),('From folders / 从目录提取',lambda:create(False)),('Open / 打开工程',lambda:opened(choose(fd.askdirectory())))]),
-        (4,[('Studio / 翻译器',launch),('Textures / 贴图',pictures),('Local AI / 本机 AI',local)]),
+    for row,items in [(11,[('Import / 导入索引',import_index),('Export / 导出索引',export_index),('History / 历史索引',previous)]),(2,[('Unpack / 解包',lambda:create(True)),('From folders / 从目录提取',lambda:create(False)),('Open / 打开工程',lambda:opened(choose(fd.askdirectory())))]),
+        (4,[('Studio / 翻译器',launch),('Textures / 贴图',pictures),('AI translation / AI 翻译',local)]),
         (7,[('Export AVI / 导出视频',lambda:media('export')),('Import video / 导入成片',lambda:media('import')),('Burn SRT / 压制字幕',lambda:media('subtitles'))]),
         (9,[('Build with draft / 含译稿构建',lambda:build_mod(True)),('Media only / 仅贴图与视频',lambda:build_mod(False)),('Pack image / 整包',full)])]:
         for col,(label,func) in enumerate(items):
@@ -140,7 +200,9 @@ def main():
     for row,title in [(3,'01    TEXT & ART    /    文字与图像'),(5,'02    MOVIES    /    视频'),(8,'03    BUILD    /    构建')]:
         tk.Label(panel,text=title,bg=background,fg='#efce95',font=('Segoe UI',11,'bold')).grid(row=row,column=0,columnspan=3,sticky='w',pady=8)
     tk.Label(panel,textvariable=status,fg='white',bg=background,wraplength=760).grid(row=10,column=0,columnspan=3,sticky='w')
-    if len(sys.argv)==2:
+    if len(sys.argv)==2 and sys.argv[1].lower().endswith('.aotindex'):
+        win.after(100,lambda:guard(lambda:import_index(Path(sys.argv[1]))))
+    elif len(sys.argv)==2:
         lib=Path(sys.argv[1]).resolve()
         def local_game(event=None):
             path=lib/game.get()

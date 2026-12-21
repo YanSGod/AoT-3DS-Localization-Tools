@@ -1,3 +1,4 @@
+import catalog
 """Write localization changes to a new RomFS directory. Never edit the input."""
 from pathlib import Path
 from collections import defaultdict
@@ -116,7 +117,7 @@ def texture(b, spec, file, flip):
 
 def build(game, roots, output, draft=None, assets=None):
     require(not output.exists(),'Select a new output folder')
-    index=json.loads((HERE/(game+'.json')).read_bytes())
+    index=catalog.active()['games'][game]
     def locate(name):
         for root in roots:
             if (root/name).is_file():return root/name
@@ -155,7 +156,7 @@ def build(game, roots, output, draft=None, assets=None):
         for loc in scripts[digest][0]:
             path='DATA.BIN'+''.join('#'+str(i) for i in loc)
             work[path]['script']=(digest,changes)
-    movies=json.loads((HERE/'movies.json').read_bytes())[game]
+    movies=catalog.active()['movies'][game]
     if assets:
         for spec in index['textures']:
             path,slot,off,w,h,fmt,digest,priority,*tail=spec

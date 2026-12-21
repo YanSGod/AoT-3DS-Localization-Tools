@@ -35,4 +35,33 @@ class Tests(unittest.TestCase):
             reply([dict(id='b',dst='B'),dict(id='a',dst='A')])
             local_ai(req,out)
             self.assertEqual([r['dst'] for r in json.loads(out.read_bytes())],['A','B'])
+    def test_scan(self):
+        import catalog,extract
+        with tempfile.TemporaryDirectory() as td,patch.object(catalog,'STORE',Path(td)/'cache'):
+            root=Path(td)
+            raw=b'\x04\x03\x00\x82\xa0\x00\x04\x04\x00\x81B\n\x00'
+            (root/'DATA.BIN').write_bytes(b'CDAR'+struct.pack('<II',4,1)+b'DBzy'+struct.pack('<IIII',1,32,len(raw),len(raw))+raw)
+            rows=extract.run('JFS',[root],root/'work')
+            self.assertEqual(rows[1]['src'],'。\n')
+            catalog.export(root/'local.aotindex',root/'work')
+            catalog.install(root/'local.aotindex')
+            self.assertEqual(catalog.active()['texts']['JFS'][1]['src'],'。\n')
+            catalog.export(root/'public.aotindex')
+            self.assertNotIn('texts',catalog.load(root/'public.aotindex'))
+            with self.assertRaises(ValueError):catalog.safe('../data')
+    @patch('ai.http.client.HTTPSConnection')
+    def test_providers(self,conn):
+        import ai
+        res=conn.return_value.getresponse.return_value
+        res.status=200
+        with tempfile.TemporaryDirectory() as td:
+            for name in list(ai.providers)[1:]:
+                body=json.dumps(dict(rows=[dict(id='a',dst='A')]))
+                obj=dict(output=[dict(content=[dict(type='output_text',text=body)])],content=[dict(text=body)],choices=[dict(message=dict(content=body))])
+                res.read.return_value=json.dumps(obj)
+                out=Path(td)/name
+                ai.translate(dict(rows=[dict(id='a',src='x')],language='en'),out,name,'model','test','https://example.org/v1',True)
+                self.assertEqual(json.loads(out.read_bytes())[0]['dst'],'A')
+            self.assertEqual(conn.call_count,10)
+            with self.assertRaises(ValueError):ai.endpoint('OpenAI compatible','http://example.org')
 if __name__=='__main__':unittest.main()

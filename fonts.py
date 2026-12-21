@@ -1,3 +1,4 @@
+import catalog
 """Optional Han glyph expansion. Supply a compatible font on your own machine."""
 import json, os, struct
 from pathlib import Path
@@ -53,7 +54,7 @@ def escape_fonts(locate,groups):
         except UnicodeError:return False
     missing=sorted(c for c in wanted if '\u3400'<=c<='\u9fff' and not native(c))
     if not missing:return {},{}
-    pool=[chr(cp) for cp in json.loads((HERE/'slots.json').read_bytes()) if chr(cp) not in wanted]
+    pool=[chr(cp) for cp in catalog.active()['slots'] if chr(cp) not in wanted]
     if len(missing)>len(pool):raise ValueError('Insufficient free font slots')
     mapping=dict(zip(missing,pool))
     archive=locate('DATA.BIN').read_bytes()
