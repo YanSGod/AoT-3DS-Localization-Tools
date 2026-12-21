@@ -13,7 +13,7 @@ function options(id,items){
  if(items.some(([k])=>k===selected))node.value=selected;
 }
 function loadGame(){
- game=$('game').value;
+ game=$('game').value;document.body.dataset.game=game;
  rows=(library[game]||[]).filter(r=>r.image||r.src.trim()).sort((a,b)=>Number(!!a.image)-Number(!!b.image)||(b.priority||0)-(a.priority||0));
  options('kind',Object.entries(groups).filter(([k])=>k==='all'||rows.some(r=>r.kind===k)));
  search();

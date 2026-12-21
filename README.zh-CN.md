@@ -1,5 +1,7 @@
 # 进击的巨人 3DS 翻译工具
 
+![3DS Localization Tools](cover.png)
+
 [English](README.md) · [下载离线工具包](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/latest)
 
 用 **Script Studio** 对照日文原文和原图翻译，再用 **Script QA** 检查译稿。生成一次原文库后，双击 **studio.html** 就可以选游戏。

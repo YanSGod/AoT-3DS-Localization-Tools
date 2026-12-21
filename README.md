@@ -1,5 +1,7 @@
 # AoT 3DS Localization Tools
 
+![3DS Localization Tools](cover.png)
+
 [简体中文](README.zh-CN.md) · [Download the toolkit](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/latest)
 
 Extract Japanese scripts, translate alongside the original text and images, and review drafts offline. **Script Studio** opens your local library. **Script QA** checks a draft in the browser or from a terminal.

@@ -14,8 +14,33 @@ textarea{display:block;width:100%;margin:8px 0 16px;min-height:140px;font-size:1
 #frame{background:#30353b;text-align:center;padding:12px;margin-bottom:14px}img{max-width:100%;max-height:320px;image-rendering:pixelated}
 #message{color:#9d3821;margin:10px 4vw}label{font-weight:600}#count{margin:0 0 12px}#find{flex:1;min-width:150px}
 @media(max-width:740px){main{grid-template-columns:1fr;gap:14px}#list{max-height:150px}textarea{min-height:90px}}
+
+body{background:#111217;color:#f3e9d4;--col:0%;--highlight:#ecc375}
+body[data-game=MNZ]{--col:50%;--highlight:#f7a265}
+body[data-game=JFS]{--col:100%;--highlight:#ffa88b}
+header{background:#101115;border-bottom:1px solid #726044;padding:10px 4vw}
+nav{background:#211f20;border-color:#594838;padding:12px 4vw}
+header b{color:#f7eddb}header b small{color:#bc9d6e}
+button,select,input{background:#1e1b1a;color:#f6ecd7;border:1px solid #786744;border-radius:0}
+button:hover{background:#453629}#save,#demo{background:url(site-menus.png) var(--col) bottom/300% 450%;color:#fff3dd;padding:9px 20px 13px;text-shadow:0 1px 4px black}
+#banner{width:100%;max-width:1440px;display:block;max-height:none;margin:auto;image-rendering:auto}
+#list button{background:#1c1b1d;color:#eee2cb;border-color:#393431}
+#list button:hover{background:#363032}
+#list button.active{background:url(site-menus.png) var(--col) 71.42857%/300% 450%;color:#fff}
+body[data-game=CHAIN] #list button.active{color:#231706}
+#loc,#count,a,strong{color:var(--highlight)}
+#message{color:#ffc585}
+main{margin-top:16px}
+section{position:relative;isolation:isolate;padding:18px 22px}
+section:before{content:'';position:absolute;inset:0;z-index:-1;background:url(site-menus.png) var(--col) top/300% 180% no-repeat}
+textarea,textarea:read-only{border-radius:0;border:1px solid #887350;color:#2c211b;background:#f7f0df}
+textarea:read-only{background:#161415bb;color:#fff3da;border-color:#675840}
+#frame{background:#101010}
+#status{color:#e2c394}
+@media(min-width:740px){#banner{max-width:1060px}body:has(#editor) #banner{width:100%;height:auto;max-width:1000px;aspect-ratio:1440/286;object-fit:cover;object-position:center bottom}}
+@media(max-width:740px){header{gap:6px}header b{font-size:20px}nav{gap:6px}#list{max-height:132px}section{padding:8px}select,button{font-size:14px}}
 </style>
-<header><b>Script Studio <small> / 3DS</small></b><a href="index.html" id="qa">Script QA</a><button id="lang">简体中文</button><button id="open"></button><input hidden type=file id="upload" accept=".json"><button id="save"></button></header>
+<header><b>Script Studio <small> / 3DS</small></b><a href="index.html" id="qa">Script QA</a><button id="lang">简体中文</button><button id="open"></button><input hidden type=file id="upload" accept=".json"><button id="save"></button></header><img id="banner" src="cover.png" alt="Attack on Titan · 3DS Localization Tools">
 <nav><select id="game" aria-label="Game"></select><select id="kind" aria-label="Category"></select><input type=search id="find"><select id="filter" aria-label="Status"></select></nav>
 <div id="message" role=status></div>
 <main><aside><div id="count"></div><div id="list"></div><div class="bar"><button id="prev">←</button><span id="page"></span><button id="next">→</button></div></aside>

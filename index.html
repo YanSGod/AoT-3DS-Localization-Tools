@@ -1,5 +1,30 @@
 <!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Script QA</title>
-<style>body{max-width:920px;margin:5vh auto;padding:16px;background:#f8f5ee;color:#202934;font:16px/1.6 system-ui}button,input{font:inherit;padding:6px}button{cursor:pointer}article{white-space:pre-wrap;overflow-wrap:anywhere;padding:14px 0;border-top:1px solid #aaa}strong{color:#a32e21}body{padding:24px;max-width:840px;border-top:5px solid #9d3926}h1{font: bold 42px Georgia}button{border:1px solid #25413b;background:#25413b;color:white;padding:8px 14px;margin:4px}button:disabled{opacity:.5}input{max-width:90%}main{overflow-wrap:anywhere}hr{border:0;border-top:1px solid #ccc}</style>
+<style>body{max-width:920px;margin:5vh auto;padding:16px;background:#f8f5ee;color:#202934;font:16px/1.6 system-ui}button,input{font:inherit;padding:6px}button{cursor:pointer}article{white-space:pre-wrap;overflow-wrap:anywhere;padding:14px 0;border-top:1px solid #aaa}strong{color:#a32e21}body{padding:24px;max-width:840px;border-top:5px solid #9d3926}h1{font: bold 42px Georgia}button{border:1px solid #25413b;background:#25413b;color:white;padding:8px 14px;margin:4px}button:disabled{opacity:.5}input{max-width:90%}main{overflow-wrap:anywhere}hr{border:0;border-top:1px solid #ccc}
+body{background:#111217;color:#f3e9d4;--col:0%;--highlight:#ecc375}
+body[data-game=MNZ]{--col:50%;--highlight:#f7a265}
+body[data-game=JFS]{--col:100%;--highlight:#ffa88b}
+header{background:#101115;border-bottom:1px solid #726044;padding:10px 4vw}
+nav{background:#211f20;border-color:#594838;padding:12px 4vw}
+header b{color:#f7eddb}header b small{color:#bc9d6e}
+button,select,input{background:#1e1b1a;color:#f6ecd7;border:1px solid #786744;border-radius:0}
+button:hover{background:#453629}#save,#demo{background:url(site-menus.png) var(--col) bottom/300% 450%;color:#fff3dd;padding:9px 20px 13px;text-shadow:0 1px 4px black}
+#banner{width:100%;max-width:1440px;display:block;max-height:none;margin:auto;image-rendering:auto}
+#list button{background:#1c1b1d;color:#eee2cb;border-color:#393431}
+#list button:hover{background:#363032}
+#list button.active{background:url(site-menus.png) var(--col) 71.42857%/300% 450%;color:#fff}
+body[data-game=CHAIN] #list button.active{color:#231706}
+#loc,#count,a,strong{color:var(--highlight)}
+#message{color:#ffc585}
+main{margin-top:16px}
+section{position:relative;isolation:isolate;padding:18px 22px}
+section:before{content:'';position:absolute;inset:0;z-index:-1;background:url(site-menus.png) var(--col) top/300% 180% no-repeat}
+textarea,textarea:read-only{border-radius:0;border:1px solid #887350;color:#2c211b;background:#f7f0df}
+textarea:read-only{background:#161415bb;color:#fff3da;border-color:#675840}
+#frame{background:#101010}
+#status{color:#e2c394}
+@media(min-width:740px){#banner{max-width:1060px}body:has(#editor) #banner{width:100%;height:auto;max-width:1000px;aspect-ratio:1440/286;object-fit:cover;object-position:center bottom}}
+@media(max-width:740px){header{gap:6px}header b{font-size:20px}nav{gap:6px}#list{max-height:132px}section{padding:8px}select,button{font-size:14px}}
+</style><img id="banner" src="cover.png" alt="Attack on Titan · 3DS Localization Tools">
 <button id="lang" style="float:right">简体中文</button><h1>Script QA</h1><a href="studio.html">Script Studio ↗</a>
 <p id="intro"></p><label><span id="fontLabel"></span><input type=file id="font" accept=".txt"></label><button id="clear"></button><hr><input type=file id="file" accept=".json"><button id="demo"></button> <button id="save" disabled></button><p><label><input type="checkbox" id="hide"><span id="hint"></span></label></p><h3 id="status"></h3><main></main>
 <script src="check.js"></script><script>
