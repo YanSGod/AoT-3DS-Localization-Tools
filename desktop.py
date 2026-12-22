@@ -19,7 +19,7 @@ def tr(zh,en):
 def interface(language):
     global names,kinds,EN
     EN=language=='en'
-    names={'CHAIN':tr('人类最后之翼 CHAIN','Humanity in Chains'),'MNZ':tr('未来的坐标','Future Coordinates'),'JFS':tr('死地逃生','Escape from Certain Death')}
+    names={'CHAIN':tr('人类最后之翼 CHAIN','The Last Wings of Mankind CHAIN'),'MNZ':tr('未来的坐标','Future Coordinates'),'JFS':tr('逃出死地','Escape from Certain Death')}
     kinds={'all':tr('全部条目','All entries'),'story':tr('剧情对话','Story'),'system':tr('系统与对话','System'),'credits':tr('片尾','Credits'),'texture':tr('贴图与立绘','Textures'),'program':tr('程序文本','Program'),'album':tr('特典','Extras'),'dlc':tr('追加内容','DLC'),'extra':tr('补充文本','Additional'),'events':tr('事件标识','Event IDs'),'fragments':tr('其他短串','Fragments')}
 
 def save(path,data):
@@ -71,10 +71,10 @@ def skin(g):
         paper=Image.new('RGBA',(320,218))
         paper.paste(art('left',(0,0,256,218)))
         paper.paste(art('right',(0,0,64,218)),(256,0))
-        return paper,art('CHAINname_entry_bottom_1',(0,5,87,40)),art('CHAINoption_bottom_list_15',(0,0,227,39))
+        return paper,art('bg2j-name-entry',(0,5,87,40)),art('bg2j-option-row',(0,0,227,39))
     if g=='MNZ':
-        return art('MNZ20_0'),art('MNZ28_1',(340,0,512,107)),art('MNZ28_1',(0,0,181,82))
-    return art('JFS41',(0,0,320,240)),art('JFS229',(0,0,320,70)),art('JFS229',(0,0,320,70))
+        return art('akpj-background'),art('akpj-buttons',(340,0,512,107)),art('akpj-buttons',(0,0,181,82))
+    return art('aevj-background',(0,0,320,240)),art('aevj-button',(0,0,320,70)),art('aevj-button',(0,0,320,70))
 from functools import lru_cache
 from PIL import ImageDraw,ImageFont
 
@@ -261,7 +261,7 @@ class Studio:
         self.active=texture(active,(181,41))
         self.arrow=texture(art('arrow',(7,11,28,54)),(12,22)) if g=='CHAIN' else None
         self.brand.delete('all')
-        self.mark=texture(art({'CHAIN':'CHAINcmn_top_bg_f_5','MNZ':'MNZ20_0','JFS':'JFS41'}[g],(0,0,320,240) if g=='JFS' else None),(204,122))
+        self.mark=texture(art({'CHAIN':'bg2j-top-background','MNZ':'akpj-background','JFS':'aevj-background'}[g],(0,0,320,240) if g=='JFS' else None),(204,122))
         self.brand.create_image(0,0,image=self.mark,anchor='nw')
         self.brand.ink_refs=[]
         ink(self.brand,102,48,tr('進撃の巨人','Attack on Titan'),21 if EN else 31,875,'#fff6e7')

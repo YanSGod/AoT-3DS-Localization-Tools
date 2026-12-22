@@ -38,11 +38,13 @@ Review the destination before sending anything. Use only material you can share.
 
 Extract Japanese scripts, translate alongside the original text and images, and review drafts offline. **Script Studio** opens your local library. **Script QA** checks a draft in the browser or from a terminal.
 
-| Japanese game | ID | Content |
-| --- | --- | --- |
-| Humanity in Chains (CHAIN) | CHAIN | System text, textures and movies |
-| Future Coordinates | MNZ | System text, staff credits, textures and movies |
-| Escape from Certain Death | JFS | Story scripts, textures and movies |
+The source version of the extractor accepts four-letter Japanese base game codes. Released builds, indexes and project folders keep their existing keys.
+
+| Japanese game | Product code | Project key | Content |
+| --- | --- | --- | --- |
+| The Last Wings of Mankind CHAIN | CTR-P-BG2J | CHAIN | System text, textures and movies |
+| Future Coordinates | CTR-P-AKPJ | MNZ | System text, staff credits, textures and movies |
+| Escape from Certain Death | CTR-P-AEVJ | JFS | Story scripts, textures and movies |
 
 ## Extract directly from game files
 
@@ -62,7 +64,7 @@ python launcher.py
 
 Add your own 3dstool to PATH for image work, makerom for CCI output, and MoflexTool CLI plus FFmpeg with libass for video. They are not bundled. For Han characters use a compatible local font such as SimSun or set `AOT_FONT` to your font file. Keep each build's font and data files together.
 
-### JFS episode editing
+### Escape from Certain Death episodes
 
 Activate the [Japanese 1.1.0 location index](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/tag/index-v1.1.0). Start a new project with the Japanese base RomFS. Add the folder containing the DLC `ext_c.*/romfs` directories, or add the individual folders containing the menu and episode archives. Expanded members need their original numbered filenames and hashes.
 
@@ -79,9 +81,9 @@ Tests covered separate text, font, texture and subtitle samples in each game. Es
 Extract the ZIP into a writable folder. Use Python 3.10+ and your own unpacked Japanese files. Pass **directories** in priority order, with update files first. Each path below stands for a folder on your machine. Run only the command for the game you have.
 
 ```sh
-python extract.py CHAIN update/romfs base/romfs update/exefs base/exefs
-python extract.py MNZ update/romfs base/romfs update/exefs base/exefs
-python extract.py JFS base/romfs base/exefs dlc/romfs
+python extract.py BG2J update/romfs base/romfs update/exefs base/exefs
+python extract.py AKPJ update/romfs base/romfs update/exefs base/exefs
+python extract.py AEVJ base/romfs base/exefs dlc/romfs
 ```
 
 CHAIN expects `_catfiles_lists/system.cf`, MNZ expects the Japanese 1.2 update table `0/00` or base table and `D/84`, and Escape expects `DATA.BIN`. Program fields use unpacked `code.bin` and `icon.bin`. For optional episodes, add each folder containing an `aoc_*.bin` or `ContentInfoArchive_JPN_ja.bin`. Check the generated game folder's `skipped.json` for absent files and mismatched fields. Only the indexed layouts have been tested. Program fields, extras and DLC require supplemental locations.

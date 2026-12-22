@@ -142,9 +142,10 @@ def run(game, roots, out, pictures=False,direct=False):
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('game', choices=['CHAIN','MNZ','JFS'])
+    p.add_argument('game', choices=['BG2J','AKPJ','AEVJ','CHAIN','MNZ','JFS'])
     p.add_argument('roots', nargs='+', type=Path)
     p.add_argument('--pictures', action='store_true')
     p.add_argument('--scan',action='store_true')
     args = p.parse_args()
+    args.game = {'BG2J':'CHAIN','AKPJ':'MNZ','AEVJ':'JFS'}.get(args.game, args.game)
     run(args.game, args.roots, HERE, args.pictures, args.scan)

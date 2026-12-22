@@ -14,7 +14,7 @@
 
 ![文本翻译](screens/editor-zh.png)
 
-[人类最后之翼 CHAIN](screens/chain.png) · [未来的坐标](screens/coordinates.png) · [死地逃生](screens/escape.png)
+[人类最后之翼 CHAIN](screens/chain.png) · [未来的坐标](screens/coordinates.png) · [逃出死地](screens/escape.png)
 
 ### 对照来源
 
@@ -38,11 +38,13 @@
 
 用 **Script Studio** 对照日文原文和原图翻译，再用 **Script QA** 检查译稿。生成一次原文库后，双击 **studio.html** 就可以选游戏。
 
-| 日版游戏 | 代号 | 可提取内容 |
-| --- | --- | --- |
-| 人类最后之翼 CHAIN | CHAIN | 系统文本、贴图、视频 |
-| 未来的坐标 | MNZ | 系统文本、片尾、贴图、视频 |
-| 死地逃生 | JFS | 剧情、贴图、视频 |
+产品码取自日版本体。源码版提取命令可用四位产品码。旧版程序、索引和工程目录继续使用兼容键。
+
+| 日版游戏 | 产品码 | 兼容键 | 可提取内容 |
+| --- | --- | --- | --- |
+| 人类最后之翼 CHAIN | CTR-P-BG2J | CHAIN | 系统文本、贴图、视频 |
+| 未来的坐标 | CTR-P-AKPJ | MNZ | 系统文本、片尾、贴图、视频 |
+| 逃出死地 | CTR-P-AEVJ | JFS | 剧情、贴图、视频 |
 
 ## 从游戏直接提取
 
@@ -62,7 +64,7 @@ python launcher.py
 
 镜像处理另需 3dstool，输出 CCI 另需 makerom，视频处理另需 MoflexTool 命令行版和带 libass 的 FFmpeg。把对应程序加入 PATH。工具包不附带这些程序。补汉字需本机宋体或通过 `AOT_FONT` 指定字体文件。使用同批输出的字库和数据。
 
-### JFS 追加剧情写回
+### 《逃出死地》追加剧情写回
 
 先在「索引与设置」导入[日版定位索引 1.1.0](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/tag/index-v1.1.0)，启用后新建工程。选择日版本体 RomFS，追加包含各 `ext_c.*/romfs` 的 DLC 根目录。也可分别选择包含目录表及各 `aoc_*.bin` 的文件夹。展开件须保留原始成员编号和哈希文件名。
 
@@ -70,21 +72,21 @@ python launcher.py
 
 在「构建与打包」中构建译文。输出目录下，追加内容位于 `0004008C001AE100/romfs`，本体和补字文件位于 `00040000001AE100/romfs`。请配套使用同批结果。输出仅含改动的 RomFS 文件。不会生成可安装的 DLC，也不会自动安装。运行和分支播放仍需自行验证。
 
-**写回范围**　前两作系统表、《未来的坐标》片尾、《死地逃生》剧情及其复用脚本、支持的贴图与视频。程序字段、特典表和未归类短串暂时只供提取复核，构建用译稿请排除这些行。《死地逃生》新增汉字借位需要可用字槽索引。没有自动压行。
+**写回范围**　前两作系统表、《未来的坐标》片尾、《逃出死地》剧情及其复用脚本、支持的贴图与视频。程序字段、特典表和未归类短串暂时只供提取复核，构建用译稿请排除这些行。《逃出死地》新增汉字借位需要可用字槽索引。没有自动压行。
 
-三作分别做过文字、字形、贴图和字幕样本构建。《死地逃生》另测了已解密 APP 的解包、重新打包和 RomFS 回读。其他整包路径、实机播放及真实模型输出尚待验证。
+三作分别做过文字、字形、贴图和字幕样本构建。《逃出死地》另测了已解密 APP 的解包、重新打包和 RomFS 回读。其他整包路径、实机播放及真实模型输出尚待验证。
 
 ## 生成本地原文库
 
 解压工具包到可写目录。准备 Python 3.10 以上版本及自己已解包的日版文件。下列参数均为目录，换成实际路径，有空格时用引号包住。更新目录放在本体之前，按需要运行对应作品的命令。
 
 ```sh
-python extract.py CHAIN update/romfs base/romfs update/exefs base/exefs
-python extract.py MNZ update/romfs base/romfs update/exefs base/exefs
-python extract.py JFS base/romfs base/exefs dlc/romfs
+python extract.py BG2J update/romfs base/romfs update/exefs base/exefs
+python extract.py AKPJ update/romfs base/romfs update/exefs base/exefs
+python extract.py AEVJ base/romfs base/exefs dlc/romfs
 ```
 
-CHAIN 读取 `_catfiles_lists/system.cf`。《未来的坐标》读取日版本体或 1.2 更新的 `0/00` 和片尾表 `D/84`。《死地逃生》读取 `DATA.BIN`。程序文字使用已解包的 `code.bin` 和 `icon.bin`。追加剧情可按需列出各个含 `aoc_*.bin` 或 `ContentInfoArchive_JPN_ja.bin` 的目录。缺少的文件和不匹配的字段会列入作品目录下的 `skipped.json`。只验证了索引对应的文件版本。 程序字段、特典与 DLC 需要额外定位数据。
+CHAIN 读取 `_catfiles_lists/system.cf`。《未来的坐标》读取日版本体或 1.2 更新的 `0/00` 和片尾表 `D/84`。《逃出死地》读取 `DATA.BIN`。程序文字使用已解包的 `code.bin` 和 `icon.bin`。追加剧情可按需列出各个含 `aoc_*.bin` 或 `ContentInfoArchive_JPN_ja.bin` 的目录。缺少的文件和不匹配的字段会列入作品目录下的 `skipped.json`。只验证了索引对应的文件版本。 程序字段、特典与 DLC 需要额外定位数据。
 
 **贴图**　安装 `numpy` 和 `Pillow` 后，在提取命令末尾加 `--pictures`。贴图槽位包含图标、背景和不同按钮状态，部分日文只存在于像素中。
 
@@ -96,7 +98,7 @@ python ocr.py ch_PP-OCRv3_det_infer.onnx japan_PP-OCRv4_rec_mobile.onnx
 
 ## 编辑与保存
 
-打开 **studio.html**，点击右上角「简体中文」。可以按游戏、分类、原文、译文和编号查找。《死地逃生》的事件标识和其他短串单独筛选。识别候选请对照原图确认或手动修订，未经确认的识别结果不进入导出原文。
+打开 **studio.html**，点击右上角「简体中文」。可以按游戏、分类、原文、译文和编号查找。《逃出死地》的事件标识和其他短串单独筛选。识别候选请对照原图确认或手动修订，未经确认的识别结果不进入导出原文。
 
 按 **Ctrl + Enter** 前进一条。刷新或关闭前请点「导出译稿」，保存所有作品已编辑的行。下次用「加载译稿」接续，按作品、编号和原文核对。要写回支持的资源，请使用桌面启动器。
 
