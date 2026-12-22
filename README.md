@@ -38,13 +38,11 @@ Review the destination before sending anything. Use only material you can share.
 
 Extract Japanese scripts, translate alongside the original text and images, and review drafts offline. **Script Studio** opens your local library. **Script QA** checks a draft in the browser or from a terminal.
 
-The source version of the extractor accepts four-letter Japanese base game codes. Released builds, indexes and project folders keep their existing keys.
-
-| Japanese game | Product code | Project key | Content |
-| --- | --- | --- | --- |
-| The Last Wings of Mankind CHAIN | CTR-P-BG2J | CHAIN | System text, textures and movies |
-| Future Coordinates | CTR-P-AKPJ | MNZ | System text, staff credits, textures and movies |
-| Escape from Certain Death | CTR-P-AEVJ | JFS | Story scripts, textures and movies |
+| Japanese game | Product code | Content |
+| --- | --- | --- |
+| The Last Wings of Mankind CHAIN | CTR-P-BG2J | System text, textures and movies |
+| Future Coordinates | CTR-P-AKPJ | System text, staff credits, textures and movies |
+| Escape from Certain Death | CTR-P-AEVJ | Story scripts, textures and movies |
 
 ## Extract directly from game files
 
@@ -86,7 +84,7 @@ python extract.py AKPJ update/romfs base/romfs update/exefs base/exefs
 python extract.py AEVJ base/romfs base/exefs dlc/romfs
 ```
 
-CHAIN expects `_catfiles_lists/system.cf`, MNZ expects the Japanese 1.2 update table `0/00` or base table and `D/84`, and Escape expects `DATA.BIN`. Program fields use unpacked `code.bin` and `icon.bin`. For optional episodes, add each folder containing an `aoc_*.bin` or `ContentInfoArchive_JPN_ja.bin`. Check the generated game folder's `skipped.json` for absent files and mismatched fields. Only the indexed layouts have been tested. Program fields, extras and DLC require supplemental locations.
+BG2J expects `_catfiles_lists/system.cf`, AKPJ expects the Japanese 1.2 update table `0/00` or base table and `D/84`, and AEVJ expects `DATA.BIN`. Program fields use unpacked `code.bin` and `icon.bin`. For optional episodes, add each folder containing an `aoc_*.bin` or `ContentInfoArchive_JPN_ja.bin`. Check the generated game folder's `skipped.json` for absent files and mismatched fields. Only the indexed layouts have been tested. Program fields, extras and DLC require supplemental locations.
 
 **Images** — Install `numpy` and `Pillow`, then append `--pictures` to the extraction command. The tables cover texture slots, including backgrounds, icons and alternate states. Some Japanese lettering exists only inside an image.
 

@@ -5,7 +5,11 @@ from functools import lru_cache
 
 HERE=Path(__file__).resolve().parent
 STORE=HERE/'indexes'
-GAMES=('CHAIN','MNZ','JFS')
+PRODUCT_CODES={'BG2J':'CHAIN','AKPJ':'MNZ','AEVJ':'JFS'}
+GAMES=tuple(PRODUCT_CODES.values())
+
+def game_key(code):
+    return PRODUCT_CODES.get(code.upper().removeprefix('CTR-P-'),code)
 
 def need(ok,reason='Invalid index / 索引格式错误'):
     if not ok:raise ValueError(reason)

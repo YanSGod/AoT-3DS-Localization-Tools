@@ -135,17 +135,17 @@ def run(game, roots, out, pictures=False,direct=False):
                 '', image=game+'/'+name, priority=priority)
     js = 'window.library.'+game+'='+json.dumps(rows, ensure_ascii=True,separators=(',',':'))+';\n'
     (out/(game+'.js')).write_text(js, encoding='ascii')
-    print(game, len(rows), 'records. Missing or mismatched fields/files:',len(skipped),sorted(skipped)[:8])
+    print(next(k for k,v in catalog.PRODUCT_CODES.items() if v==game), len(rows), 'records. Missing or mismatched fields/files:',len(skipped),sorted(skipped)[:8])
     (dest/'skipped.json').write_text(json.dumps(sorted(skipped),indent=2),encoding='utf8')
     read.cache_clear()
     return rows
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('game', choices=['BG2J','AKPJ','AEVJ','CHAIN','MNZ','JFS'])
+    p.add_argument('game', type=catalog.game_key, choices=catalog.GAMES, metavar='{BG2J,AKPJ,AEVJ}')
     p.add_argument('roots', nargs='+', type=Path)
     p.add_argument('--pictures', action='store_true')
     p.add_argument('--scan',action='store_true')
     args = p.parse_args()
-    args.game = {'BG2J':'CHAIN','AKPJ':'MNZ','AEVJ':'JFS'}.get(args.game, args.game)
+
     run(args.game, args.roots, HERE, args.pictures, args.scan)

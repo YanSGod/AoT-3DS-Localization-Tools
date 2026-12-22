@@ -102,7 +102,7 @@ def ink(canvas,x,y,s,px,weight,color,anchor='center',shadow=True):
     else:canvas.create_text(x,y,text=s,anchor=anchor,font=('Microsoft YaHei UI',-px,'bold'),fill=color)
 
 def ribbon(parent,g,title,home=False):
-    bg=art({'CHAIN':'chain','MNZ':'coordinates','JFS':'jfs'}[g])
+    bg=art({'CHAIN':'bg2j-banner','MNZ':'akpj-banner','JFS':'aevj-banner'}[g])
     height=175 if home else 86
     cv=tk.Canvas(parent,height=height,bg='#161615',highlightthickness=0,bd=0,width=20)
     cv.pack(fill='x',pady=(0,10))
@@ -326,7 +326,7 @@ class Studio:
             render()
         for g in names:self.tabs.append(ttk.Button(cv,command=lambda g=g:choose_game(g)))
         regions=[]
-        banners=[art(f) for f in ('chain','coordinates','jfs')]
+        banners=[art(f) for f in ('bg2j-banner','akpj-banner','aevj-banner')]
         def render(e=None):
             w,h=cv.winfo_width(),cv.winfo_height()
             if w<300:return
@@ -1000,7 +1000,7 @@ class Studio:
             cell.pack(side='left',expand=True,fill='both')
             label(cell,f'{value:,}',18,'#654323',True)
             label(cell,title,10,'#4b4031')
-        label(self.stage,tr('支持系统表、剧情、片尾及 JFS 前八篇 DLC。标题自动同步，事件调用只读。追加内容单独输出，补字时请同时使用本体字库。','Supports tables, story, credits and JFS DLC 1–8. Titles sync automatically. Calls are protected. Use the separate DLC output with any generated base fonts.'),wraplength=700)
+        label(self.stage,tr('支持系统表、剧情、片尾及《逃出死地》前八篇 DLC。标题自动同步，事件调用只读。追加内容单独输出，补字时请同时使用本体字库。','Supports tables, story, credits and Escape from Certain Death DLC 1–8. Titles sync automatically. Calls are protected. Use the separate DLC output with any generated base fonts.'),wraplength=700)
         a=line(self.stage)
         def make(text):
             def job():
