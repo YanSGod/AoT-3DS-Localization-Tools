@@ -6,7 +6,7 @@
 
 ## Windows desktop
 
-[Download EXE](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/download/v1.2.0/AoT-Studio-v1.2.0.exe) · [Portable ZIP](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/download/v1.2.0/AoT-Studio-Portable-v1.2.0.zip)
+[Download EXE](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/download/v1.3.0/AoT-Studio-v1.3.0.exe) · [Portable ZIP](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/download/v1.3.0/AoT-Studio-Portable-v1.3.0.zip)
 
 English is the default. Select the language at the top right or press Ctrl + L to switch to Simplified Chinese. Try the built-in sample or select your Japanese game and extract a RomFS folder. Changes autosave to studio-draft.json in the project. Ctrl + Enter advances to the next row. Configure external tools for image unpacking and movies in Settings. No Python installation is required for the Windows download.
 
@@ -60,7 +60,15 @@ python launcher.py
 
 Add your own 3dstool to PATH for image work, makerom for CCI output, and MoflexTool CLI plus FFmpeg with libass for video. They are not bundled. For Han characters use a compatible local font such as SimSun or set `AOT_FONT` to your font file. Keep each build's font and data files together.
 
-**Write coverage** — CHAIN and Future Coordinates system tables, Future Coordinates credits, Escape story scripts and shared copies, supported indexed textures, staged movies. Program fields, extra tables, DLC and unclassified script fragments remain extraction and review only. Omit those rows from build drafts. Extra Han glyphs in Escape require a compatible free-slot index. No automatic line fitting or hardware validation is included.
+### JFS episode editing
+
+Activate the [Japanese 1.1.0 location index](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/tag/index-v1.1.0). Start a new project with the Japanese base RomFS. Add the folder containing the DLC `ext_c.*/romfs` directories, or add the individual folders containing the menu and episode archives. Expanded members need their original numbered filenames and hashes.
+
+The first eight episodes support 661 display strings and 16 menu fields. The story title and menu title stay in sync. Conflicting titles stop the build. Nine event calls are read-only. Titles allow 63 UTF-8 bytes and descriptions allow 127.
+
+Build the translation and use the changed files in `0004008C001AE100/romfs` together with any base files and fonts in `00040000001AE100/romfs` from that build. This produces RomFS changes only. DLC packaging, installation and in-game playback verification are separate steps.
+
+**Write coverage** — CHAIN and Future Coordinates system tables, Future Coordinates credits, Escape story scripts and shared copies, supported indexed textures, staged movies. Program fields, extra tables and unclassified script fragments remain extraction and review only. Omit those rows from build drafts. Extra Han glyphs in Escape require a compatible free-slot index. No automatic line fitting or hardware validation is included.
 
 Tests covered separate text, font, texture and subtitle samples in each game. Escape also passed a decrypted APP unpack, rebuild and RomFS readback. Other full-image routes, hardware playback and live model output need testing.
 

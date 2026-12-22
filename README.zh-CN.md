@@ -6,7 +6,7 @@
 
 ## Windows 桌面版
 
-[下载单文件 EXE](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/download/v1.2.0/AoT-Studio-v1.2.0.exe) · [免安装目录版](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/download/v1.2.0/AoT-Studio-Portable-v1.2.0.zip)
+[下载单文件 EXE](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/download/v1.3.0/AoT-Studio-v1.3.0.exe) · [免安装目录版](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/download/v1.3.0/AoT-Studio-Portable-v1.3.0.zip)
 
 首次运行默认英文。点击首页右上角的语言选项或按 Ctrl + L 切换到简体中文，程序会记住选择。无需安装 Python。首次打开可用示例工程试译。要翻译游戏，选择对应日版作品并点「从 RomFS 目录提取」。输入译文后自动保存到工程内的 studio-draft.json，按 Ctrl + Enter 切换到下一条。镜像解包或视频处理所需程序可在「索引与设置」中配置。
 
@@ -60,7 +60,15 @@ python launcher.py
 
 镜像处理另需 3dstool，输出 CCI 另需 makerom，视频处理另需 MoflexTool 命令行版和带 libass 的 FFmpeg。把对应程序加入 PATH。工具包不附带这些程序。补汉字需本机宋体或通过 `AOT_FONT` 指定字体文件。使用同批输出的字库和数据。
 
-**写回范围**　前两作系统表、《未来的坐标》片尾、《死地逃生》剧情及其复用脚本、支持的贴图与视频。程序字段、特典表、DLC 和未归类短串暂时只供提取复核，构建用译稿请排除这些行。《死地逃生》新增汉字借位需要可用字槽索引。没有自动压行。
+### JFS 追加剧情写回
+
+先在「索引与设置」导入[日版定位索引 1.1.0](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/tag/index-v1.1.0)，启用后新建工程。选择日版本体 RomFS，追加包含各 `ext_c.*/romfs` 的 DLC 根目录。也可分别选择包含目录表及各 `aoc_*.bin` 的文件夹。展开件须保留原始成员编号和哈希文件名。
+
+前八篇可改 661 条显示文本、8 个目录标题和 8 条简介。标题与剧本首行自动同步，两处填写时译文须一致。9 条事件调用只读。标题最多 63 字节，简介最多 127 字节，按 UTF-8 计算。
+
+在「构建与打包」中构建译文。输出目录下，追加内容位于 `0004008C001AE100/romfs`，本体和补字文件位于 `00040000001AE100/romfs`。请配套使用同批结果。输出仅含改动的 RomFS 文件。不会生成可安装的 DLC，也不会自动安装。运行和分支播放仍需自行验证。
+
+**写回范围**　前两作系统表、《未来的坐标》片尾、《死地逃生》剧情及其复用脚本、支持的贴图与视频。程序字段、特典表和未归类短串暂时只供提取复核，构建用译稿请排除这些行。《死地逃生》新增汉字借位需要可用字槽索引。没有自动压行。
 
 三作分别做过文字、字形、贴图和字幕样本构建。《死地逃生》另测了已解密 APP 的解包、重新打包和 RomFS 回读。其他整包路径、实机播放及真实模型输出尚待验证。
 

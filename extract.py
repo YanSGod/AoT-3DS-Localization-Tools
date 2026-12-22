@@ -1,4 +1,4 @@
-import catalog
+import catalog, dlc
 """Read original files from unpacked Japanese game directories. No writes to input."""
 from pathlib import Path
 from functools import lru_cache
@@ -43,6 +43,8 @@ def run(game, roots, out, pictures=False,direct=False):
             if p.is_file():
                 with p.open('rb') as f:
                     return mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ)
+        if key==dlc.MENU or re.fullmatch(r'aoc_\d{3}\.bin',key):
+            return dlc.find(roots,key).read_bytes()
         raise FileNotFoundError(key)
 
     def add(kind, key, value, **extra):

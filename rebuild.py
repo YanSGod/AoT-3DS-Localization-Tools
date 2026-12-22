@@ -1,4 +1,4 @@
-import catalog
+import catalog, dlc
 """Write localization changes to a new RomFS directory. Never edit the input."""
 from pathlib import Path
 from collections import defaultdict
@@ -123,6 +123,8 @@ def build(game, roots, output, draft=None, assets=None):
             if (root/name).is_file():return root/name
         raise FileNotFoundError(name)
     scripts={k:(ls,set(offsets)) for k,ls,offsets in index['scripts']}
+    dlc_specs=dlc.fields(index) if game=='JFS' else {}
+    dlc_rows={}
     groups=defaultdict(dict)
     work=defaultdict(dict)
     seen=set()
@@ -134,6 +136,9 @@ def build(game, roots, output, draft=None, assets=None):
         seen.add(key)
         from symbols import PATTERN as pattern
         require(re.findall(pattern,src)==re.findall(pattern,dst),'Control code mismatch '+key)
+        if key in dlc_specs:
+            dlc_rows[key]=(src,dst)
+            continue
         if '@' in key:continue
         if '_' in key and key.split('_')[0] in scripts:
             digest,off=key.split('_')
@@ -145,9 +150,14 @@ def build(game, roots, output, draft=None, assets=None):
             work[path][int(off)]=(src,dst)
     chars={ord(c) for items in work.values() for _,dst in items.values() for c in dst if '\u3400'<=c<='\u9fff'}
     if chars:work[index['tables'][0]]
-    if groups:
+    dlc_files={}
+    if dlc_rows:
+        sources,extra,menu=dlc.prepare(roots,dlc_specs,dlc_rows,part)
+    if groups or dlc_rows:
         from fonts import escape_fonts
-        mp,fonts=escape_fonts(locate,groups)
+        mp,fonts=escape_fonts(locate,{**groups,**extra} if dlc_rows else groups)
+        if dlc_rows:
+            dlc_files=dlc.render(sources,extra,menu,mp,script,carchive,part)
         for path,b in fonts.items():work[path]['font']=b
         for edits in groups.values():
             for pos,(src,dst) in edits.items():
@@ -169,7 +179,7 @@ def build(game, roots, output, draft=None, assets=None):
                 require(hashlib.sha256(locate(name).read_bytes()).hexdigest()==digest,'Movie mismatch')
                 require(replacement.read_bytes()[:2]==b'L2','Invalid MOFLEX')
                 work[name]['movie']=replacement
-    require(work,'No supported edits for this game. Image rows need a replacement PNG.')
+    require(work or dlc_files,'No supported edits for this game. Image rows need a replacement PNG.')
     def apply(path,b):
         if path in index['tables']:
             require(hashlib.sha256(b).hexdigest() in (index['table_hashes'][path],index.get('base_hashes',{}).get(path)),'Wrong table revision')
@@ -208,5 +218,11 @@ def build(game, roots, output, draft=None, assets=None):
             target.parent.mkdir(parents=True,exist_ok=True)
             target.write_bytes(result)
             require(target.read_bytes()==result,'Output differs')
+        for name,data in dlc_files.items():
+            target=dest/dlc.TITLE/'romfs'/name
+            target.parent.mkdir(parents=True,exist_ok=True)
+            target.write_bytes(data)
+            require(target.read_bytes()==data,'DLC output differs')
         dest.rename(output)
+    if dlc_files:return output
     return output/TITLES[game]/'romfs'

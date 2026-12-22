@@ -5,7 +5,7 @@ import tkinter as tk
 from tkinter import ttk,messagebox as msg,filedialog as fd
 from tkinterdnd2 import TkinterDnD,DND_FILES
 from PIL import Image,ImageTk
-import catalog,project_tools as ops,ai,symbols
+import catalog,project_tools as ops,ai,symbols,dlc
 
 HOME=Path(os.environ.get('LOCALAPPDATA',Path.home()))/'AoT3DSStudio'
 HOME.mkdir(parents=True,exist_ok=True)
@@ -473,9 +473,14 @@ class Studio:
             self.w.after_cancel(self.timer)
             save(self.draft,list(self.edits.values()))
             self.timer=None;self.updateMeter();self.status.set(tr('译稿已自动保存\n','Draft saved\n')+time.strftime('%H:%M:%S'))
+    def protected_dlc(self,r):
+        if not r or r.get('kind')!='dlc':return False
+        path,off=r['id'].rsplit(':',1)
+        return not dlc.writable((path,int(off)))
     def change(self,*args):
         if self.row is None:return
         r=self.row
+        if self.protected_dlc(r):return
         self.edits[r['id']]=dict(game=self.game.get(),id=r['id'],src=self.src.get('1.0','end-1c') if r.get('image') else r['src'],dst=self.dst.get('1.0','end-1c'),transcribed=bool(r.get('image')))
         if self.timer:self.w.after_cancel(self.timer)
         self.mark_current()
@@ -562,7 +567,7 @@ class Studio:
             d=self.edits.get(r['id'],{}) if r else {}
             for t,v in [(self.src,d.get('src',r['src']) if r else ''),(self.dst,d.get('dst',''))]:
                 t.config(state='normal');t.delete('1.0','end');t.insert('1.0',v);t.edit_reset();t.edit_modified(False)
-                if not r or (t==self.src and not art):t.config(state='disabled',bg='#e9e0cd')
+                if not r or self.protected_dlc(r) or (t==self.src and not art):t.config(state='disabled',bg='#e9e0cd')
                 else:t.config(bg='#fffefa')
             if r:
                 lb.select(i)
@@ -631,7 +636,7 @@ class Studio:
         ok={}
         for r in data:
             k=r.get('id');src=self.byid.get(k);old=self.edits.get(k,{})
-            if not src or counts[k]!=1 or r.get('game',self.game.get())!=self.game.get() or not (r.get('dst') or '').strip():continue
+            if not src or self.protected_dlc(src) or counts[k]!=1 or r.get('game',self.game.get())!=self.game.get() or not (r.get('dst') or '').strip():continue
             if old.get('dst','').strip() or r.get('src')!=old.get('src',src['src']):continue
             ok[k]=dict(game=self.game.get(),id=k,src=r['src'],dst=r['dst'])
         if not ok:return msg.showinfo(tr('没有匹配项','No matches'),tr('请核对作品、编号和原文。已填写的译文不会覆盖。','Check the game, ID and source. Existing translations are protected.'))
@@ -985,6 +990,8 @@ class Studio:
         self.page(4,tr('构建与打包','Build & Pack'))
         g=self.game.get()
         ready=[r for k,r in self.edits.items() if r['dst'].strip() and self.byid.get(k,{}).get('kind') in ('system','credits','story') and (g!='JFS' or self.byid[k]['kind']=='story') and (g=='JFS' or k.rsplit(':',1)[0] in catalog.active()['games'][g]['tables'])]
+        if g=='JFS':
+            ready.extend(r for k,r in self.edits.items() if r['dst'].strip() and self.byid.get(k,{}).get('kind')=='dlc' and not self.protected_dlc(self.byid[k]))
         n=sum(bool(r['dst'].strip()) for r in self.edits.values())
         label(self.stage,tr('01    确认写入内容','01    Review changes'),13,C,True)
         stats=panel(self.stage,'#e8dfcd',pady=9);stats.pack(fill='x',pady=8)
@@ -993,7 +1000,7 @@ class Studio:
             cell.pack(side='left',expand=True,fill='both')
             label(cell,f'{value:,}',18,'#654323',True)
             label(cell,title,10,'#4b4031')
-        label(self.stage,tr('仅写入支持的系统表、剧情或片尾。贴图文字需先制作成 PNG 导入。构建结果将保存到独立目录。','Only supported system tables, story and credits are written. Import edited textures as PNG. Builds use separate folders.'),wraplength=700)
+        label(self.stage,tr('支持系统表、剧情、片尾及 JFS 前八篇 DLC。标题自动同步，事件调用只读。追加内容单独输出，补字时请同时使用本体字库。','Supports tables, story, credits and JFS DLC 1–8. Titles sync automatically. Calls are protected. Use the separate DLC output with any generated base fonts.'),wraplength=700)
         a=line(self.stage)
         def make(text):
             def job():
@@ -1008,6 +1015,8 @@ class Studio:
         box=tk.Listbox(self.stage,exportselection=False,relief='flat',bg='#fffaf0',selectbackground='#674426',font=('Consolas',12),activestyle='none')
         box.pack(fill='both',expand=True,pady=10)
         paths=sorted(self.path.glob('Build-*/'+ops.TITLES[g]+'/romfs'),reverse=True)
+        if g=='JFS':
+            paths+=sorted((p for p in self.path.glob('Build-*/'+dlc.TITLE+'/romfs') if not (p.parent.parent/ops.TITLES[g]/'romfs').exists()),reverse=True)
         if paths:box.insert('end',*[p.parent.parent.name for p in paths]);box.selection_set(0)
         if not paths:box.pack_forget()
         if not paths:label(self.stage,tr('暂无历史，请先构建一个版本。','Build your first version to see it here.'),10,'#705533')
@@ -1015,6 +1024,9 @@ class Studio:
         def pack():
             if box.curselection():
                 p=paths[box.curselection()[0]]
+                if (p.parent.parent/dlc.TITLE).is_dir():
+                    os.startfile(p.parent.parent)
+                    return msg.showinfo('DLC',tr('本体与追加内容分开输出，请分别取用。','Use the separate base and DLC folders.'))
                 file=choose(fd.asksaveasfilename(defaultextension='.app',filetypes=[('APP','*.app'),('CCI','*.3ds')]))
                 self.task(lambda:ops.pack(self.path,p,file),lambda _:msg.showinfo(tr('完成','Done'),str(file)))
         a=line(self.stage)
@@ -1054,7 +1066,7 @@ class Studio:
         for i,r in enumerate(self.view[self.index:],self.index):
             v=self.edits.get(r['id'],{})
             src=v.get('src',r['src'])
-            if not src.strip() or v.get('dst','').strip() or r['kind']=='events':continue
+            if not src.strip() or v.get('dst','').strip() or r['kind']=='events' or self.protected_dlc(r):continue
             item=dict(game=self.game.get(),id=r['id'],src=src,kind=r['kind'])
             if r['kind']=='story':
                 for field,seq in [('before',self.view[max(0,i-2):i]),('after',self.view[i+1:i+3])]:
@@ -1095,6 +1107,13 @@ class Studio:
         button(line(p),tr('检查地址并发送','Check destination and send'),send,True)
 
 if __name__=='__main__':
+    if sys.argv[1:]==['--self-test']:
+        import rebuild,extract,fonts
+        if not (Path(__file__).parent/'studio.html').is_file() or len(dlc.CALLS)!=9:
+            raise SystemExit(1)
+        if rebuild.script(bytes([4,2,0,65,0]),{0:('A','BC')})!=bytes([4,3,0,66,67,0]):
+            raise SystemExit(2)
+        raise SystemExit(0)
     import ctypes
     ctypes.windll.user32.SetProcessDPIAware()
     root=TkinterDnD.Tk()
