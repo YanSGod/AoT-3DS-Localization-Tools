@@ -6,9 +6,11 @@
 
 ## Windows 桌面版
 
-[下载单文件 EXE](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/download/v1.3.0/AoT-Studio-v1.3.0.exe) · [免安装目录版](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/download/v1.3.0/AoT-Studio-Portable-v1.3.0.zip)
+[下载单文件 EXE](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/download/v1.3.0/AoT-Studio-v1.3.0.exe) · [免安装目录版](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/download/v1.3.0/AoT-Studio-Portable-v1.3.0.zip) · [日版定位索引](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/download/v1.3.0/AoT-3DS-JP-Locations-1.1.0.aotindex)
 
 首次运行默认英文。点击首页右上角的语言选项或按 Ctrl + L 切换到简体中文，程序会记住选择。无需安装 Python。首次打开可用示例工程试译。要翻译游戏，选择对应日版作品并点「从 RomFS 目录提取」。输入译文后自动保存到工程内的 studio-draft.json，按 Ctrl + Enter 切换到下一条。镜像解包或视频处理所需程序可在「索引与设置」中配置。
+
+测试译文时，如果遇到字间切线、黑屏或人物对白缺失，可到 [AoT-3DS-Patches](https://github.com/YanSGod/AoT-3DS-Patches/blob/main/README.zh-Hans.md) 按作品和版本查找修复补丁。
 
 ![文本翻译](screens/editor-zh.png)
 

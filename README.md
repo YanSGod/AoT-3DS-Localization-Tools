@@ -6,9 +6,11 @@
 
 ## Windows desktop
 
-[Download EXE](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/download/v1.3.0/AoT-Studio-v1.3.0.exe) · [Portable ZIP](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/download/v1.3.0/AoT-Studio-Portable-v1.3.0.zip)
+[Download EXE](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/download/v1.3.0/AoT-Studio-v1.3.0.exe) · [Portable ZIP](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/download/v1.3.0/AoT-Studio-Portable-v1.3.0.zip) · [Japanese location index](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/download/v1.3.0/AoT-3DS-JP-Locations-1.1.0.aotindex)
 
 English is the default. Select the language at the top right or press Ctrl + L to switch to Simplified Chinese. Try the built-in sample or select your Japanese game and extract a RomFS folder. Changes autosave to studio-draft.json in the project. Ctrl + Enter advances to the next row. Configure external tools for image unpacking and movies in Settings. No Python installation is required for the Windows download.
+
+If you see seams between letters, black screens or missing dialogue while testing a translation, check [AoT-3DS-Patches](https://github.com/YanSGod/AoT-3DS-Patches) for fixes by game and version.
 
 ![Translation workspace](screens/editor.png)
 
