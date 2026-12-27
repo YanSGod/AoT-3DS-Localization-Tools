@@ -10,6 +10,31 @@ def require(ok, message):
     if not ok:
         raise ValueError(message)
 
+def movie_layout(data):
+    """First sync packet of the trilogy's video-first MOFLEX streams."""
+    require(data[:2]==b'L2' and data[14:16]==b'\x03\x0d' and len(data)>=31,
+            'Invalid MOFLEX / 无法识别影片头')
+    pos=29
+    tracks=[]
+    while True:
+        require(pos+2<=len(data),'Truncated MOFLEX header')
+        kind,size=data[pos:pos+2]
+        pos+=2
+        if kind==size==0:break
+        require(kind in (2,4) and size==(6 if kind==2 else 2) and pos+size<=len(data),
+                'Unsupported MOFLEX stream descriptor')
+        if kind==2:tracks.append(data[pos:pos+size])
+        pos+=size
+    # Ignore optional seek tables, but retain stream number, codec, rate and channels.
+    return data[14:29],tracks
+
+def check_movie(original,replacement):
+    video,audio=movie_layout(original)
+    new_video,new_audio=movie_layout(replacement)
+    require(video==new_video,'Movie layout changed / 视频布局不符')
+    require(audio==new_audio,'Audio format changed. Rebuild subtitles from the original movie. '
+            '/ 音频格式不符，请移走旧暂存片，用原片重新压制字幕。')
+
 def carchive(b, edits):
     n=u32(b,8)
     require(b[:4]==b'CDAR' and set(edits)<=set(range(n)), 'Unknown archive')
@@ -177,7 +202,6 @@ def build(game, roots, output, draft=None, assets=None):
             replacement=assets/(hashlib.sha256(name.encode()).hexdigest()+'.moflex')
             if replacement.exists():
                 require(hashlib.sha256(locate(name).read_bytes()).hexdigest()==digest,'Movie mismatch')
-                require(replacement.read_bytes()[:2]==b'L2','Invalid MOFLEX')
                 work[name]['movie']=replacement
     require(work or dlc_files,'No supported edits for this game. Image rows need a replacement PNG.')
     def apply(path,b):
@@ -195,7 +219,10 @@ def build(game, roots, output, draft=None, assets=None):
             digest,changes=work[path]['script']
             require(hashlib.sha256(b).hexdigest()[:16]==digest,'Wrong script')
             return script(b,changes)
-        if 'movie' in work[path]:return work[path]['movie'].read_bytes()
+        if 'movie' in work[path]:
+            movie=work[path]['movie'].read_bytes()
+            check_movie(b,movie)
+            return movie
         for key,(spec,png) in work[path].items():
             b=texture(b,spec,png,game=='JFS')
         return b

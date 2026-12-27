@@ -6,7 +6,9 @@
 
 ## Windows 桌面版
 
-[下载单文件 EXE](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/download/v1.3.0/AoT-Studio-v1.3.0.exe) · [免安装目录版](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/download/v1.3.0/AoT-Studio-Portable-v1.3.0.zip) · [日版定位索引](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/download/v1.3.0/AoT-3DS-JP-Locations-1.1.0.aotindex)
+[下载单文件 EXE](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/download/v1.3.1/AoT-Studio-v1.3.1.exe) · [免安装目录版](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/download/v1.3.1/AoT-Studio-Portable-v1.3.1.zip) · [日版定位索引](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/download/v1.3.1/AoT-3DS-JP-Locations-1.2.0.aotindex)
+
+**1.3.1** · 配套索引 1.2.0 为《逃出死地》补充 1,122 个定长文本位置、15 个程序字段，另将已有 5 项归回程序文本。这些字段仅供定位复核。请先启用新索引再新建工程，旧工程沿用原缓存。
 
 首次运行默认英文。点击首页右上角的语言选项或按 Ctrl + L 切换到简体中文，程序会记住选择。无需安装 Python。首次打开可用示例工程试译。要翻译游戏，选择对应日版作品并点「从 RomFS 目录提取」。输入译文后自动保存到工程内的 studio-draft.json，按 Ctrl + Enter 切换到下一条。镜像解包或视频处理所需程序可在「索引与设置」中配置。
 
@@ -57,14 +59,14 @@ python launcher.py
 2. **批量导入**　支持 JSON、JSONL、CSV、TSV。推荐列名为 `game,id,src,dst`，也识别「作品、编号、原文、译文」。先核对作品与编号，附带原文时需一致。缺编号时仅匹配当前游戏中唯一的原文。同文多处、编号冲突、已有译文、控制符异常均不自动写入。预览后应用，撤销会保留之后手改的内容。
 3. **AI 翻译**　在批量面板编辑规则、设置相邻剧情行数，保存命名方案或导入导出 JSON。预览并导出请求，在启动器选择模型和服务，确认地址后发送。支持 Ollama、OpenAI、DeepSeek、Claude、Gemini 和兼容接口。密钥仅在启动器填写。二次复核会额外发送一次。结果导回网页预览，确认后应用。
 4. **贴图与立绘**　按路径及槽位导出 PNG。按原尺寸编辑后导入同一槽位。只填贴图文字不会自动重绘图片。
-5. **视频**　三作共 90 个路径。网页可以分别导入、编辑和导出 SRT，字幕与主译稿单独保存。启动器可导出 AVI、导入成片，或为兼容的 400×240、布局 6 影片压制 SRT。检查流布局、解码帧数和有无音轨。有内嵌声音的字幕构建还会比较解码后的 PCM。视频重编码有损，帧数变化会终止导入。
+5. **视频**　三作共 90 个路径。网页可以分别导入、编辑和导出 SRT，字幕与主译稿单独保存。启动器可导出 AVI、导入成片，或为兼容的 400×240、布局 6 影片压制 SRT。左右眼按帧对显示同一条字幕。内嵌音轨用 MoflexTool 的 mix 命令从原片复制，并逐包校验。导入和构建均检查视频布局、音频编码、采样率和声道。旧工程如提示音频格式不符，请移走对应的暂存影片，用原片重新压制。视频重编码有损，帧数变化会终止导入。
 6. **构建**　「含译稿构建」读取导出的 JSON 和已暂存素材，「仅贴图与视频」跳过正文。每次生成独立的 `Build-…/<Title ID>/romfs` 覆盖目录。通过「解包」建的工程还可选「整包」，指定构建结果里的 romfs 目录和新文件名。CCI 输出只含主游戏分区，另装更新可能覆盖本体。
 
 镜像处理另需 3dstool，输出 CCI 另需 makerom，视频处理另需 MoflexTool 命令行版和带 libass 的 FFmpeg。把对应程序加入 PATH。工具包不附带这些程序。补汉字需本机宋体或通过 `AOT_FONT` 指定字体文件。使用同批输出的字库和数据。
 
 ### 《逃出死地》追加剧情写回
 
-先在「索引与设置」导入[日版定位索引 1.1.0](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/tag/index-v1.1.0)，启用后新建工程。选择日版本体 RomFS，追加包含各 `ext_c.*/romfs` 的 DLC 根目录。也可分别选择包含目录表及各 `aoc_*.bin` 的文件夹。展开件须保留原始成员编号和哈希文件名。
+先在「索引与设置」导入[日版定位索引 1.2.0](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/tag/v1.3.1)，启用后新建工程。选择日版本体 RomFS，追加包含各 `ext_c.*/romfs` 的 DLC 根目录。也可分别选择包含目录表及各 `aoc_*.bin` 的文件夹。展开件须保留原始成员编号和哈希文件名。
 
 前八篇可改 661 条显示文本、8 个目录标题和 8 条简介。标题与剧本首行自动同步，两处填写时译文须一致。9 条事件调用只读。标题最多 63 字节，简介最多 127 字节，按 UTF-8 计算。
 

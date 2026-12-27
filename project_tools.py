@@ -3,7 +3,7 @@ import catalog
 import json, os, shutil, subprocess, tempfile, hashlib, http.client, time, re
 from pathlib import Path
 from extract import HERE, run
-from rebuild import TITLES, build, require
+from rebuild import TITLES, build, require, check_movie
 
 def tool(name):
     p=shutil.which(name)
@@ -108,8 +108,10 @@ def movie(folder,key,action,file):
             require('400x240' in info and 'layout 6;' in info,'Use an editor for this layout')
             call(mof,'export-video',src,raw)
             shutil.copyfile(file,t/'cue.srt')
+            # Layout 6 stores alternating eyes. Give libass the same timestamp
+            # for each pair, then restore the original frame sequence.
             rate=re.search(r'frame (\d+)/(\d+) s',info)
-            call(tool('ffmpeg'),'-v','error','-f','rawvideo','-pixel_format','yuv420p','-video_size','400x240','-framerate',rate[2]+'/'+rate[1],'-i',raw,'-vf',"subtitles=cue.srt:force_style='FontSize=21,Outline=1.5,Shadow=0,MarginV=7'",'-fps_mode','passthrough','-pix_fmt','yuv420p','-f','rawvideo',video,cwd=t)
+            call(tool('ffmpeg'),'-v','error','-f','rawvideo','-pixel_format','yuv420p','-video_size','400x240','-framerate',rate[2]+'/'+rate[1],'-i',raw,'-vf',"setpts=trunc(N/2)*2,subtitles=cue.srt:force_style='FontSize=21,Outline=1.5,Shadow=0,MarginV=7',setpts=N",'-fps_mode','passthrough','-pix_fmt','yuv420p','-f','rawvideo',video,cwd=t)
             require(raw.stat().st_size==video.stat().st_size==frames(info)*144000,'Frame count changed')
         output=t/'new.moflex'
         if video.suffix.lower()=='.moflex':shutil.copyfile(video,output)
@@ -118,8 +120,12 @@ def movie(folder,key,action,file):
             if 'Audio ' in info:
                 wav=t/'sound.wav'
                 call(tool('ffmpeg'),'-v','error','-xerror','-i',src,'-vn','-c:a','pcm_s16le',wav)
-                opts=['--audio',wav,'--pcm']
-            call(mof,'encode',video,'-o',output,'--like',src,'--stereo','interleaved',*opts)
+                opts=['--audio',wav]
+            encoded=t/'encoded.moflex' if 'Audio ' in info else output
+            call(mof,'encode',video,'-o',encoded,'--like',src,'--stereo','interleaved',*opts)
+            if encoded!=output:
+                # Reserve the track at encode time, then copy the original compressed packets.
+                call(mof,'mix',encoded,src,output)
         else:call(mof,'encode',video,'-o',output,'--like',src,'--ffmpeg',tool('ffmpeg'))
         raw=bytearray(output.read_bytes())
         with src.open('rb') as f:header=f.read(29)
@@ -129,12 +135,16 @@ def movie(folder,key,action,file):
                 require(raw[off-14:off-12]==b'L2','Unexpected stream descriptor')
                 raw[off+14]=6
             output.write_bytes(raw)
-        require(raw[14:29]==header[14:29],'Video stream layout changed')
+        check_movie(src.read_bytes(),raw)
         call(mof,'export-video',output,t/'decoded.yuv')
         require((t/'decoded.yuv').stat().st_size==frames(info)*144000,'Decoded frame count mismatch')
         if action=='subtitles' and 'Audio ' in info:
             def audio(path):
-                return call(tool('ffmpeg'),'-v','error','-xerror','-i',path,'-map','0:a','-f','s16le','-')
+                report=call(tool('ffmpeg'),'-v','error','-xerror','-i',path,'-map','0:a',
+                            '-c:a','copy','-f','framehash','-hash','sha256','-')
+                packets=[line for line in report.splitlines() if line and not line.startswith(b'#')]
+                require(packets,'Missing audio packets')
+                return packets
             require(audio(src)==audio(output),'Original audio differs')
         new=call(mof,'info',output).decode(errors='replace')
         require(frames(info)==frames(new) and ('Audio ' in info)==('Audio ' in new),'Frame or audio mismatch')

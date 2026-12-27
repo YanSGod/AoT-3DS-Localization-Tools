@@ -6,7 +6,9 @@
 
 ## Windows desktop
 
-[Download EXE](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/download/v1.3.0/AoT-Studio-v1.3.0.exe) · [Portable ZIP](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/download/v1.3.0/AoT-Studio-Portable-v1.3.0.zip) · [Japanese location index](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/download/v1.3.0/AoT-3DS-JP-Locations-1.1.0.aotindex)
+**1.3.1** · The 1.2.0 index adds 1,122 fixed text locations and 15 program fields for Escape from Certain Death. Five existing entries now appear under program text. These fields are for review only. Activate the index before creating a new project. Existing projects retain their cached index.
+
+[Download EXE](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/download/v1.3.1/AoT-Studio-v1.3.1.exe) · [Portable ZIP](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/download/v1.3.1/AoT-Studio-Portable-v1.3.1.zip) · [Japanese location index](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/download/v1.3.1/AoT-3DS-JP-Locations-1.2.0.aotindex)
 
 English is the default. Select the language at the top right or press Ctrl + L to switch to Simplified Chinese. Try the built-in sample or select your Japanese game and extract a RomFS folder. Changes autosave to studio-draft.json in the project. Ctrl + Enter advances to the next row. Configure external tools for image unpacking and movies in Settings. No Python installation is required for the Windows download.
 
@@ -57,14 +59,14 @@ python launcher.py
 2. **Batch & AI translation** accepts JSON arrays, JSONL, CSV and TSV. Use `game,id,src,dst` columns. The importer checks the ID and any supplied source. Without an ID the source must be unique in the selected game. Review the preview before applying. Duplicate rows, conflicting sources, filled translations and control-code mismatches are excluded. Undo keeps later manual changes.
 3. **AI translation** lets you edit instructions and nearby story context, save named profiles and exchange JSON presets. Preview and export a request, then choose Ollama, OpenAI, DeepSeek, Claude, Gemini or an OpenAI-compatible base URL in the launcher. Enter credentials there only. Check the destination before sending. Optional review sends a second request. Import the result for review.
 4. **Textures** opens a searchable slot list. Export the original PNG, edit it at the same dimensions and import it into the same slot. This also works for portraits. A textual transcription alone cannot repaint pixels.
-5. **Movies** lists the original 90 paths across three games. In Studio, import and edit SRT tracks independently of script drafts. Save each track separately. In the launcher export AVI, import an edited clip, or burn SRT into a compatible 400×240 layout-6 movie. The builder checks the stream layout, decoded frame count and audio presence. Subtitle builds with embedded audio also compare decoded PCM. Encoded video is lossy. Replacements with a changed frame count are rejected.
+5. **Movies** lists the original 90 paths across three games. In Studio, import and edit SRT tracks independently of script drafts. Save each track separately. In the launcher export AVI, import an edited clip, or burn SRT into a compatible 400×240 layout-6 movie. Both eyes use the same cue time. Subtitle builds use MoflexTool’s mix command to copy the source audio and verify every compressed packet. Import and build check the video layout, audio codec, sample rate and channels. If an older staged clip fails this check, move it aside and burn the subtitles again from the original. Encoded video is lossy. Replacements with a changed frame count are rejected.
 6. **Build with draft** consumes your exported JSON plus staged assets. **Media only** skips text. Each build creates a new `Build-…/<Title ID>/romfs` overlay. **Pack image** takes that overlay's romfs directory and a new output name. Full image packing is available only for projects created by Unpack. CCI output contains the main game partition only. Separately installed updates may override the base program.
 
 Add your own 3dstool to PATH for image work, makerom for CCI output, and MoflexTool CLI plus FFmpeg with libass for video. They are not bundled. For Han characters use a compatible local font such as SimSun or set `AOT_FONT` to your font file. Keep each build's font and data files together.
 
 ### Escape from Certain Death episodes
 
-Activate the [Japanese 1.1.0 location index](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/tag/index-v1.1.0). Start a new project with the Japanese base RomFS. Add the folder containing the DLC `ext_c.*/romfs` directories, or add the individual folders containing the menu and episode archives. Expanded members need their original numbered filenames and hashes.
+Activate the [Japanese 1.2.0 location index](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/tag/v1.3.1). Start a new project with the Japanese base RomFS. Add the folder containing the DLC `ext_c.*/romfs` directories, or add the individual folders containing the menu and episode archives. Expanded members need their original numbered filenames and hashes.
 
 The first eight episodes support 661 display strings and 16 menu fields. The story title and menu title stay in sync. Conflicting titles stop the build. Nine event calls are read-only. Titles allow 63 UTF-8 bytes and descriptions allow 127.
 
