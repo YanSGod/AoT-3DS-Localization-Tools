@@ -1,14 +1,21 @@
 # AoT 3DS Localization Tools
 
-![3DS Localization Tools](cover.png)
+[简体中文](README.zh-CN.md) · [Studio 1.3.1 release notes](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/tag/v1.3.1) · [Emulator patches](https://yansgod.github.io/AoT-3DS-Patches/?lang=en)
 
-[简体中文](README.zh-CN.md) · [Download](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/latest)
+### [Download for Windows](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/download/v1.3.1/AoT-Studio-v1.3.1.exe)　·　[Portable ZIP](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/download/v1.3.1/AoT-Studio-Portable-v1.3.1.zip)
+
+![3DS Localization Tools](cover.png)
 
 ## Windows desktop
 
-**1.3.1** · The 1.2.0 index adds 1,122 fixed text locations and 15 program fields for Escape from Certain Death. Five existing entries now appear under program text. These fields are for review only. Activate the index before creating a new project. Existing projects retain their cached index.
+**Studio 1.3.1** displays each SRT cue at the same time in both eyes and copies the original audio packet by packet. If an older project reports an audio format mismatch, rebuild the staged movie from the original video and subtitles.
 
-[Download EXE](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/download/v1.3.1/AoT-Studio-v1.3.1.exe) · [Portable ZIP](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/download/v1.3.1/AoT-Studio-Portable-v1.3.1.zip) · [Japanese location index](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/download/v1.3.1/AoT-3DS-JP-Locations-1.2.0.aotindex)
+| Optional Japanese index 1.2.0 | When to use it |
+|---|---|
+| [Locations](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/download/v1.3.1/AoT-3DS-JP-Locations-1.2.0.aotindex) | Extract your own Japanese game files with additional field locations. |
+| [Full text](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/download/v1.3.1/AoT-3DS-JP-1.2.0.aotindex) | Browse 80,767 nonempty Japanese entries across three games with the same location data. |
+
+**Save your work first.** Activate one index before creating a new project. Existing projects keep their cached version. Escape from Certain Death gains 1,122 fixed text locations and 15 program fields. Five existing entries now appear under program text. These fields are for review only.
 
 English is the default. Select the language at the top right or press Ctrl + L to switch to Simplified Chinese. Try the built-in sample or select your Japanese game and extract a RomFS folder. Changes autosave to studio-draft.json in the project. Ctrl + Enter advances to the next row. Configure external tools for image unpacking and movies in Settings. No Python installation is required for the Windows download.
 
@@ -104,7 +111,7 @@ Use **Ctrl + Enter** to advance. **Export draft** saves edited rows across games
 
 ## Optional indexes
 
-Direct scans cache file locations locally. Drop an .aotindex on Start.cmd or use Import to activate locations or open an included text library. Extract a new project for updated locations. Reopening an existing project restores its cached version. Export locations alone for sharing. Keep exports containing source text private. No index is bundled. Use --scan to force discovery on the command line.
+Direct scans cache file locations locally. Drop an .aotindex on Start.cmd or use Import to activate locations or open an included text library. Extract a new project for updated locations. Reopening an existing project restores its cached version. Export locations alone for sharing. Keep exports containing source text private. Both indexes are separate downloads on the release page. Use --scan to force discovery on the command line.
 
 37 automated checks include simulated provider responses. Live services and hardware remain untested.
 

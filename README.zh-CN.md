@@ -1,14 +1,21 @@
 # 进击的巨人 3DS 翻译工具
 
-![3DS Localization Tools](cover.png)
+[English](README.md) · [Studio 1.3.1 更新说明](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/tag/v1.3.1) · [模拟器补丁](https://yansgod.github.io/AoT-3DS-Patches/?lang=zh-Hans)
 
-[English](README.md) · [下载工具](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/latest)
+### [下载 Windows 单文件版](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/download/v1.3.1/AoT-Studio-v1.3.1.exe)　·　[下载便携 ZIP](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/download/v1.3.1/AoT-Studio-Portable-v1.3.1.zip)
+
+![3DS Localization Tools](cover.png)
 
 ## Windows 桌面版
 
-[下载单文件 EXE](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/download/v1.3.1/AoT-Studio-v1.3.1.exe) · [免安装目录版](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/download/v1.3.1/AoT-Studio-Portable-v1.3.1.zip) · [日版定位索引](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/download/v1.3.1/AoT-3DS-JP-Locations-1.2.0.aotindex)
+**Studio 1.3.1**　压制 SRT 字幕时，左右眼画面按同一时刻显示字幕，原片音频逐包复制并核对。旧工程若提示暂存影片的音频格式不匹配，请用原片和字幕重新生成。
 
-**1.3.1** · 配套索引 1.2.0 为《逃出死地》补充 1,122 个定长文本位置、15 个程序字段，另将已有 5 项归回程序文本。这些字段仅供定位复核。请先启用新索引再新建工程，旧工程沿用原缓存。
+| 日文索引 1.2.0（可选） | 适用场景 |
+|---|---|
+| [定位版](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/download/v1.3.1/AoT-3DS-JP-Locations-1.2.0.aotindex) | 从自己的日版游戏提取文本，补充零散字段的位置。 |
+| [全文版](https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/download/v1.3.1/AoT-3DS-JP-1.2.0.aotindex) | 包含相同定位信息，可直接查阅三作的 80,767 条非空日文原文。 |
+
+**已有工程请先保存。** 在「索引与设置」中选择一种索引，启用后新建工程。旧工程继续使用原有缓存。《逃出死地》新增 1,122 个定长文本位置和 15 个程序字段，另有 5 项归回程序文本。这些字段仅供定位复核。
 
 首次运行默认英文。点击首页右上角的语言选项或按 Ctrl + L 切换到简体中文，程序会记住选择。无需安装 Python。首次打开可用示例工程试译。要翻译游戏，选择对应日版作品并点「从 RomFS 目录提取」。输入译文后自动保存到工程内的 studio-draft.json，按 Ctrl + Enter 切换到下一条。镜像解包或视频处理所需程序可在「索引与设置」中配置。
 
@@ -104,7 +111,7 @@ python ocr.py ch_PP-OCRv3_det_infer.onnx japan_PP-OCRv4_rec_mobile.onnx
 
 ## 可选索引
 
-直接扫描会在本地缓存定位结果。把 .aotindex 拖到 Start.cmd 或点「导入索引」，可选择启用补充定位数据或打开随附原文。另建工程可使用新版索引，打开旧工程可恢复缓存版本。导出默认用途是分享位置，选择附带原文后请仅在本地保留。发行包不附索引。命令行可加 --scan 强制扫描。
+直接扫描会在本地缓存定位结果。把 .aotindex 拖到 Start.cmd 或点「导入索引」，可选择启用补充定位数据或打开随附原文。另建工程可使用新版索引，打开旧工程可恢复缓存版本。导出默认用途是分享位置，选择附带原文后请仅在本地保留。索引是发行页上的独立附件，可按需下载。命令行可加 --scan 强制扫描。
 
 37 项自动检查包含模拟接口响应。尚未验证真实服务与实机。
 
