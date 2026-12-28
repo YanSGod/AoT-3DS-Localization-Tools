@@ -54,7 +54,7 @@ textarea:read-only{background:#161415bb;color:#fff3da;border-color:#675840}
 <details id="media" style="margin:12px 4vw"><summary id="videoTitle"></summary>
 <p id="movieHelp"></p><div class="bar"><select id="movie" aria-label="Movie"></select><select id="track" aria-label="Track"></select>
 <input hidden type=file accept=".srt" id="srtFile"><button id="readSrt"></button><button id="newSrt"></button><button id="writeSrt"></button></div>
-<p id="videoInfo"></p><textarea id="srt" rows="10" spellcheck="false"></textarea></details>
+<p id="videoInfo" role="status"></p><textarea id="srt" aria-label="SRT" rows="10" spellcheck="false"></textarea></details>
 <div id="message"  role=status></div>
 <main><aside><div id="count"></div><div id="list"></div><div class="bar"><button id="prev">←</button><span id="page"></span><button id="next">→</button></div></aside>
 <section id="editor" hidden><p id="loc"></p><div id="frame" hidden><img alt="Japanese texture" id="img"></div>

@@ -115,6 +115,16 @@ Direct scans cache file locations locally. Drop an .aotindex on Start.cmd or use
 
 37 automated checks include simulated provider responses. Live services and hardware remain untested.
 
+<a id="srt"></a>
+
+## SRT tracks in Script Studio
+
+In the source version of `studio.html`, open **Movies & subtitle tracks**, choose the movie and import a UTF-8 SRT or UTF-16 SRT with a byte order mark (up to 8 MiB). Select the movie before importing. An empty list means this project has no movie paths.
+
+Each track shows its cue count. An asterisk marks edits that still need exporting. Switching languages or movies keeps the selection for each clip until you close the page. **Save SRT** exports only the selected track. Exporting the script draft does not save subtitles.
+
+Separate cues with a blank line. Simultaneous lines are allowed. The browser accepts dot or comma milliseconds and exports UTF-8 with comma timestamps.
+
 ## Script QA
 
 

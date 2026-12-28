@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Attack on Titan 3DS Localization Tools · 进击的巨人 3DS 汉化工具 | YanSGod</title>
-  <meta name="description" content="Download AoT Localization Studio for Windows to translate Japanese Attack on Titan 3DS games, edit textures and add SRT subtitles. 进击的巨人 3DS 汉化工具，支持人类最后之翼 CHAIN、未来的坐标和逃出死地。">
+  <meta name="description" content="Download AoT Localization Studio for Windows and the optional Japanese text index. 进击的巨人 3DS 汉化工具，支持人类最后之翼 CHAIN、未来的坐标和逃出死地的日文提取、贴图替换和 SRT 字幕。">
   <link rel="canonical" href="https://yansgod.github.io/AoT-3DS-Localization-Tools/">
   <meta name="theme-color" content="#1b1917">
   <meta property="og:type" content="website">
@@ -128,12 +128,30 @@
       <p>All three support texture and movie replacement. Program text is read-only. Check line breaks in game.</p>
       <p class="zh" lang="zh-Hans">三作均支持替换贴图和视频。程序内文字仅供复核。工具不会自动压行，实机显示仍需验证。</p>
     </section>
+    <section id="japanese-index">
+      <h2>Japanese index 1.2.0 <span lang="zh-Hans">日文索引（可选）</span></h2>
+      <ul>
+        <li>
+          <a href="https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/download/v1.3.1/AoT-3DS-JP-Locations-1.2.0.aotindex">Locations<span class="zh" lang="zh-Hans">定位版</span></a>
+          <div>Locate extra fields when extracting from your own Japanese files.<span class="zh" lang="zh-Hans">从日版文件提取时，补充零散字段的定位信息。</span></div>
+          <div><code>1.42 MiB</code> · .aotindex</div>
+        </li>
+        <li>
+          <a href="https://github.com/YanSGod/AoT-3DS-Localization-Tools/releases/download/v1.3.1/AoT-3DS-JP-1.2.0.aotindex">Full text<span class="zh" lang="zh-Hans">全文版</span></a>
+          <div>Look up 80,767 Japanese entries. Includes the same locations.<span class="zh" lang="zh-Hans">查阅三作共 80,767 条日文原文，已包含定位信息。</span></div>
+          <div><code>9.70 MiB</code> · .aotindex</div>
+        </li>
+      </ul>
+      <p>Save your work and activate one index before starting a new project. Existing projects keep their cached index.</p>
+      <p class="zh" lang="zh-Hans">先保存当前译稿，在「索引与设置」中任选一份启用，再新建工程。旧工程仍使用原有缓存。</p>
+    </section>
     <section class="split">
       <div>
         <h2>First project <span lang="zh-Hans">初次使用</span></h2>
         <p>Try the built-in sample or open a copy of your extracted Japanese RomFS. Direct scans work without an index. Video processing requires MoflexTool and FFmpeg with libass.</p>
         <p class="zh" lang="zh-Hans">可先试用示例工程，或从日版 RomFS 副本提取，无需另下索引。处理视频需自备 MoflexTool 和带 libass 的 FFmpeg。</p>
         <p><a href="https://github.com/YanSGod/AoT-3DS-Localization-Tools/blob/main/README.md#script-qa">Script QA</a> checks drafts locally. <span lang="zh-Hans">译稿检查工具需在本地打开。</span></p>
+        <p><a href="https://github.com/YanSGod/AoT-3DS-Localization-Tools/blob/main/README.md#srt">SRT tracks in Script Studio</a> · <a lang="zh-Hans" href="https://github.com/YanSGod/AoT-3DS-Localization-Tools/blob/main/README.zh-CN.md#srt">网页字幕轨导入与导出</a></p>
       </div>
       <div>
         <h2>For players <span lang="zh-Hans">玩家下载</span></h2>
